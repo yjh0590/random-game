@@ -6,7 +6,7 @@ const { execFile } = require("child_process");
 
 function createWindow(){
   const win = new BrowserWindow({
-    width: 900, height: 1000, minWidth: 380, minHeight: 600,
+    width: 1240, height: 1000, minWidth: 380, minHeight: 600,
     autoHideMenuBar: true,
     backgroundColor: "#fff8ec",
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true,
