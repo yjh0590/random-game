@@ -55,7 +55,7 @@
   #lesson-screen .sheet{padding:10px;border-radius:19px;gap:10px}
   #lesson-screen{padding:8px}
   #home-screen header strong{font-size:24px;padding:4px 8px}
-  #home-screen header strong svg{width:32px}
+  #home-screen header strong img{width:32px}
   #home-screen #home-rank{font-size:15px;min-height:40px}
   #home-screen{padding:28px 14px 42px}
   #home-screen .sheet{gap:16px}
@@ -66,6 +66,7 @@
   #lesson-screen .options{gap:4px}
 }
 @media(max-width:350px){
+  #home-screen header strong{font-size:20px;gap:4px;padding:4px}
   #lesson-screen .sheet{padding:7px}
   #lesson-screen .options label,#lesson-screen .options select{font-size:14px}
   #lesson-screen #steps button{font-size:15px;padding:2px}
@@ -96,7 +97,7 @@
   display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .learn header strong{font-size:32px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
-.learn header strong svg{width:42px;fill:currentColor}
+.learn header strong img{width:42px;height:auto}
 .learn button{min-height:46px;padding:9px 14px;color:var(--ink);font-size:20px;background:#fffefa}
 .learn header button,#track button{font-size:17px;border:0;box-shadow:none;background:none;padding:6px}
 .learn button.primary,#tap-btn{background:#ff6956;color:var(--ink)}
