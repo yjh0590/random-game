@@ -368,7 +368,7 @@ async function playChant(name, onLine, onDone){
   const ctx = audio();
   const beat = 60 / CHANT_BPM;
   /* 목소리를 기다리는 동안 두구두구 */
-  onLine("두구두구... 🥁");
+  onLine("두구두구...");
   let rollT = ctx.currentTime + 0.05, rolling = true;
   (function roll(){
     if(!rolling) return;
@@ -381,8 +381,8 @@ async function playChant(name, onLine, onDone){
     [name1,        `${name1}~`,       0, 4],
     ["랜덤 게임",   "랜덤 게임~",       4, 2],
     ["랜덤 게임",   "랜덤 게임~",       6, 2],
-    ["무슨 게임",   "무슨 게임? 🤔",    8, 2],
-    ["게임 스타트", "게임 스타트! 🎉", 10, 2],
+    ["무슨 게임",   "무슨 게임?",    8, 2],
+    ["게임 스타트", "게임 스타트!", 10, 2],
   ];
   /* ① TTS가 녹음 가락대로 부른 것 → ② 녹음 그대로 → ③ TTS로 그냥 외치기 */
   const sung = await loadSung();

@@ -2,12 +2,12 @@
 (() => {
 
 registerGame(
-  {key:"g31", emj:"🍦", nm:"베스킨라빈스 31", tg:"숫자 눈치",
+  {key:"g31", nm:"베스킨라빈스 31", tg:"숫자 눈치",
     intro:"베스킨~ 라빈스~ 써티 원!",
     rules:["1부터 순서대로, 한 번에 <b>1~3개</b>씩 숫자를 외쳐!",
       "마지막 <b>\"31\"</b>을 부르는 사람이 벌칙!",
       "예시: A \"1,2,3\" → B \"4,5\" → C \"6\"...",
-      "걸리면 마셔~ 🍺"],
+      "걸리면 마셔~"],
     recLabel: v => `${v}승`},
   /* 엔진 */ { start: start31, stop: stop31 }
 );
@@ -16,7 +16,7 @@ registerGame(
 addScreen(/*html*/ `
 <div id="game31-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div style="font-size:28px;font-weight:700;">🍦 베스킨라빈스 31</div>
+  <div class="game-heading">${gameIcon("g31")}베스킨라빈스 31</div>
   <div id="count-display">-</div>
   <div id="table31" class="seat-table"></div>
   <div id="msg31" class="msg"></div>
@@ -100,8 +100,8 @@ function lose31(p){
   shakeSeat(p);
   if(!p.isHuman){ wins31++; saveRec("g31", wins31, gamesByKey.g31.recLabel); }
   $("msg31").innerHTML = p.isHuman
-    ? `앗, <b class="drink">${p.name}</b> 당첨! 마셔~ 마셔~ 🍺`
-    : `<b class="drink">${p.name}</b> 당첨! 원샷~ 🍺 <span class="record-line">이번 세션 ${wins31}승!</span>`;
+    ? `앗, <b class="drink">${p.name}</b> 당첨! 마셔~ 마셔~`
+    : `<b class="drink">${p.name}</b> 당첨! 원샷~ <span class="record-line">이번 세션 ${wins31}승!</span>`;
   $("restart31-btn").classList.remove("hidden");
 }
 $("restart31-btn").addEventListener("click", () => { reset31(); loop31(); });

@@ -2,12 +2,12 @@
 (() => {
 
 registerGame(
-  {key:"eomok", flub:true, emj:"🐟", nm:"어목조동", tg:"지식·순발력",
+  {key:"eomok", flub:true, nm:"어목조동", tg:"지식·순발력",
     intro:"어! 목! 조! 동! 어목조동 어목조동!",
     rules:["[이름]+[범주]로 지목이 날아온다! 어(물고기)·목(나무)·조(새)·동(동물)",
       "<b>내가 지목당하면</b> 제한 시간 안에 맞는 단어 칩을 골라!",
       "고른 다음엔 자동으로 다음 사람을 지목해.",
-      "이미 나온 단어·다른 범주 단어 = 탈락! 시간도 <b>점점 짧아져</b> ⚡"],
+      "이미 나온 단어·다른 범주 단어 = 탈락! 시간도 <b>점점 짧아져</b>"],
     recLabel: v => `단어 ${v}개`},
   /* 엔진 */ { start: startEomok, stop: stopEomok }
 );
@@ -16,7 +16,7 @@ registerGame(
 addScreen(/*html*/ `
 <div id="eomok-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div style="font-size:28px;font-weight:700;">🐟 어목조동</div>
+  <div class="game-heading">${gameIcon("eomok")}어목조동</div>
   <div id="em-center" class="big-center">어! 목! 조! 동!</div>
   <div class="timer-wrap"><div id="bar-em" class="timer-bar"></div></div>
   <div id="table-em" class="seat-table"></div>
@@ -29,10 +29,10 @@ addScreen(/*html*/ `
 
 /* ================= 어목조동 ([이름]+[범주] 지목) ================= */
 const EOMOK_BANK = {
-  "어": { emj:"🐟", full:"어(물고기)", words:["고등어","연어","참치","광어","멸치","갈치","꽁치","붕어","잉어","상어","가자미","송어","대구","명태","조기"] },
-  "목": { emj:"🌳", full:"목(나무)", words:["소나무","대나무","단풍나무","은행나무","벚나무","참나무","버드나무","자작나무","밤나무","감나무","전나무","느티나무","향나무","떡갈나무"] },
-  "조": { emj:"🐦", full:"조(새)", words:["참새","독수리","비둘기","까치","까마귀","제비","부엉이","올빼미","매","갈매기","앵무새","두루미","백조","꿩","딱따구리"] },
-  "동": { emj:"🦁", full:"동(동물)", words:["호랑이","사자","코끼리","기린","토끼","여우","곰","늑대","다람쥐","고양이","강아지","판다","하마","코뿔소","원숭이"] }
+  "어": { full:"어(물고기)", words:["고등어","연어","참치","광어","멸치","갈치","꽁치","붕어","잉어","상어","가자미","송어","대구","명태","조기"] },
+  "목": { full:"목(나무)", words:["소나무","대나무","단풍나무","은행나무","벚나무","참나무","버드나무","자작나무","밤나무","감나무","전나무","느티나무","향나무","떡갈나무"] },
+  "조": { full:"조(새)", words:["참새","독수리","비둘기","까치","까마귀","제비","부엉이","올빼미","매","갈매기","앵무새","두루미","백조","꿩","딱따구리"] },
+  "동": { full:"동(동물)", words:["호랑이","사자","코끼리","기린","토끼","여우","곰","늑대","다람쥐","고양이","강아지","판다","하마","코뿔소","원숭이"] }
 };
 let EM = null;
 function startEomok(){
@@ -42,7 +42,7 @@ function startEomok(){
   $("msg-em").textContent = ""; $("em-used").textContent = "";
   $("em-chips").innerHTML = "";
   $("restart-em-btn").classList.add("hidden");
-  $("em-center").innerHTML = "어! 목! 조! 동! 👏 어목조동 어목조동!";
+  $("em-center").innerHTML = "어! 목! 조! 동! 어목조동 어목조동!";
   EM.timer = setTimeout(nextEomok, 1100);
   EM.raf = requestAnimationFrame(loopEomok);
 }
@@ -62,7 +62,7 @@ function nextEomok(){
   EM.holder = (target === 0) ? rndOf([1,2,3]) : target;
   EM.seats.forEach((p,i) => p.el.classList.toggle("turn", i === caller));
   const B = EOMOK_BANK[cat];
-  $("em-center").innerHTML = `<b>${EM.seats[caller].name}</b>: "<b>${EM.seats[target].name}</b>! ${B.full} ${B.emj}!"`;
+  $("em-center").innerHTML = `<b>${EM.seats[caller].name}</b>: "<b>${EM.seats[target].name}</b>! ${B.full}!"`;
   click('word'); hop(EM.seats[caller]);
   $("em-chips").innerHTML = "";
   if(target === 0){

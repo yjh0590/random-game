@@ -2,14 +2,14 @@
 (() => {
 
 registerGxGame(
-  {key:"egamyeon", emj:"🛒", nm:"~에 가면", tg:"기억력",
+  {key:"egamyeon", nm:"~에 가면", tg:"기억력",
     intro:"시장에 가면! 시장에 가면!",
     rules:["장소에 있을 법한 물건을 <b>하나씩 누적</b>해서 말해!",
-      "내 차례엔 💬 <b>채팅으로</b> 지금까지 나온 걸 순서대로 + <b>새 물건 하나</b>를 쳐! (띄어쓰기로 구분)",
-      "내 차례엔 목록이 안 보인다! 콤이들이 말할 때 외워 둬.",
-      "목록이 길어질수록 어려워진다 🧠"],
+      "내 차례엔 <b>채팅으로</b> 지금까지 나온 걸 순서대로 + <b>새 물건 하나</b>를 쳐! (띄어쓰기로 구분)",
+      "내 차례엔 목록이 안 보인다! 친구들이 말할 때 외워 둬.",
+      "목록이 길어질수록 어려워진다"],
     recLabel: v => `항목 ${v}개`},
-  /* 엔진 설정 */ { title:"🛒 ~에 가면", flub:true, start(GX){ GX.data.list=[]; egamyeonRound(GX); } }
+  /* 엔진 설정 */ { title:"~에 가면", flub:true, start(GX){ GX.data.list=[]; egamyeonRound(GX); } }
 );
 
 /* ---- ~에 가면 ---- */
@@ -21,7 +21,7 @@ function egamyeonRound(GX){
   GX.seats.forEach((p,i)=>p.el.classList.toggle("turn", i===cur));
   if(cur===0){
     const L = GX.data.list;
-    $("gx-center").innerHTML = `<b>${EGAMYEON_THEME.place}에 가면!</b> 💬 ${L.length ? `지금까지 <b>${L.length}개</b>를 순서대로 + 새 물건 하나!` : "첫 물건을 쳐!"}`;
+    $("gx-center").innerHTML = `<b>${EGAMYEON_THEME.place}에 가면!</b> ${L.length ? `지금까지 <b>${L.length}개</b>를 순서대로 + 새 물건 하나!` : "첫 물건을 쳐!"}`;
     $("gx-controls").innerHTML="";
     askChat(L.length ? `${L.length}개 순서대로 + 새 물건 (띄어쓰기)` : "시장에 있을 물건 하나", raw => {
       if(!GX || GX.over) return;

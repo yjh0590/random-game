@@ -2,14 +2,14 @@
 (() => {
 
 registerGxGame(
-  {key:"deathgame", emj:"💀", nm:"더 게임 오브 데쓰", tg:"손가락 체인",
+  {key:"deathgame", nm:"더 게임 오브 데쓰", tg:"손가락 체인",
     intro:"신이 난다~ 재미난다~ 더 게임 오브 데쓰!",
     rules:["다들 몰래 다른 사람을 손가락으로 가리켜!",
       "술래가 숫자를 외치면 손가락을 <b>그 숫자만큼</b> 따라간다!",
       "마지막에 걸린 사람이 벌칙!",
       "내가 술래면 숫자를 직접 골라."],
     recLabel: v => `${v}라운드 생존`},
-  /* 엔진 설정 */ { title:"💀 더 게임 오브 데쓰", start(GX){ deathRound(GX); } }
+  /* 엔진 설정 */ { title:"더 게임 오브 데쓰", start(GX){ deathRound(GX); } }
 );
 
 /* ---- 더 게임 오브 데쓰 ---- */
@@ -25,13 +25,13 @@ function deathRound(GX){
     [3,5,7,9].forEach(n => gxBtn(`${n}!`, () => deathResolve(GX, pointers, host, n)));
     gxSetTimer(3200, () => gxFail("숫자를 못 골랐다!", GX.round-1));
   } else {
-    /* 콤이가 술래: 누가 누굴 가리키는지 보고, 숫자만큼 따라가면 누가 걸릴지 미리 찍는다 */
+    /* 친구가 술래: 누가 누굴 가리키는지 보고, 숫자만큼 따라가면 누가 걸릴지 미리 찍는다 */
     const n = rndOf([3,5,7,9]);
     let cur = host; for(let k=0;k<n;k++) cur = pointers[cur];
     const arrows = pointers.map((t,i) => `${GX.seats[i].isHuman ? "나" : GX.seats[i].name.split(" ")[0]}→${GX.seats[t].isHuman ? "나" : GX.seats[t].name.split(" ")[0]}`).join(" · ");
-    GX.seats.forEach((p,i) => bubbleSay(p, "👉 " + (GX.seats[pointers[i]].isHuman ? "나" : GX.seats[pointers[i]].name.split(" ")[0]), 4000));
+    GX.seats.forEach((p,i) => bubbleSay(p, "→ " + (GX.seats[pointers[i]].isHuman ? "나" : GX.seats[pointers[i]].name.split(" ")[0]), 4000));
     $("gx-center").innerHTML = `<b>${GX.seats[host].name}</b>: "<b>${n}</b>!" <span class="sub">(${arrows})</span>`;
-    $("msg-gx").textContent = `🧮 ${GX.seats[host].name}부터 손가락을 ${n}번 따라가면? 맞히면 산다!`;
+    $("msg-gx").textContent = `${GX.seats[host].name}부터 손가락을 ${n}번 따라가면? 맞히면 산다!`;
     gxPredict(GX, cur, Math.max(3000, 7000 - 250*GX.round), GX.round-1, () => deathResolve(GX, pointers, host, n));
   }
 }
@@ -49,8 +49,8 @@ function deathResolve(GX, pointers, host, n){
       const loser = GX.seats[path[path.length-1]];
       if(loser.isHuman){
         if(host === 0) return gxFail(`숫자 ${n}에 걸렸다!`, GX.round-1);
-        $("msg-gx").textContent = "나한테 올 줄 알았지! 피했다 😎"; click('word');
-      } else { $("msg-gx").innerHTML = `<b>${loser.name}</b> 걸렸다! 원샷~ 🍺`; npcDrinks(loser); }
+        $("msg-gx").textContent = "나한테 올 줄 알았지! 피했다"; click('word');
+      } else { $("msg-gx").innerHTML = `<b>${loser.name}</b> 걸렸다! 원샷~`; npcDrinks(loser); }
       gxSafeNext(()=>deathRound(GX), 1000);
       return;
     }

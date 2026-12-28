@@ -2,11 +2,11 @@
 (() => {
 
 registerGame(
-  {key:"gongsan", flub:true, emj:"✊", nm:"공산당", tg:"왕게임·복불복",
+  {key:"gongsan", flub:true, nm:"공산당", tg:"왕게임·복불복",
     intro:"공~산당 공산당 공~산당 공산당!",
     rules:["발언권을 가진 <b>수령</b>이 \"동무!\" 하며 마음대로 지시!",
       "수령이 되면 제한 시간 안에 동무를 지목하라우!",
-      "지시 복불복: <b>\"바로 마시라우!\"</b>가 나한테 떨어지면 끝... 🍺",
+      "지시 복불복: <b>\"바로 마시라우!\"</b>가 나한테 떨어지면 끝...",
       "그 외 지시는 발언권이 넘어가며 계속! 몇 라운드나 버틸까?"],
     recLabel: v => `${v}라운드 생존`},
   /* 엔진 */ { start: startGongsan, stop: stopGongsan }
@@ -16,7 +16,7 @@ registerGame(
 addScreen(/*html*/ `
 <div id="gongsan-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div style="font-size:28px;font-weight:700;">✊ 공산당</div>
+  <div class="game-heading">${gameIcon("gongsan")}공산당</div>
   <div id="gs-center" class="big-center">공~산당 공산당!</div>
   <div class="timer-wrap"><div id="bar-gs" class="timer-bar"></div></div>
   <div id="table-gs" class="seat-table"></div>
@@ -45,7 +45,7 @@ function startGongsan(){
   $("msg-gs").textContent = "";
   $("gs-targets").innerHTML = "";
   $("restart-gs-btn").classList.add("hidden");
-  $("gs-center").innerHTML = "공~산당 공산당! 공~산당 공산당! ✊";
+  $("gs-center").innerHTML = "공~산당 공산당! 공~산당 공산당!";
   GS.timer = setTimeout(nextGongsan, 1000);
   GS.raf = requestAnimationFrame(loopGongsan);
 }
@@ -59,9 +59,9 @@ function nextGongsan(){
   if(p.isHuman){
     GS.limit = Math.max(6000, 10000 - 200 * (GS.round - 1));
     GS.deadline = performance.now() + GS.limit;
-    $("gs-center").innerHTML = `네가 <b>수령</b>이다! ✊ 💬 <b>채팅으로 명령</b>하라우!`;
-    $("msg-gs").textContent = "예: \"슬픈 동무 노래 하라우\" · \"무서운 동무 원샷!\" (마시·원샷·잔 → 벌칙주)";
-    askChat("누구 + 명령 (예: 재밌는 동무 애교!)", raw => {
+    $("gs-center").innerHTML = `네가 <b>수령</b>이다! <b>채팅으로 명령</b>하라우!`;
+    $("msg-gs").textContent = "친구 이름과 명령을 써 봐. 마시·원샷·잔이 들어가면 벌칙주야.";
+    askChat("예) 토리 동무 애교!", raw => {
       if(!GS || GS.over) return;
       const who = [1,2,3].find(i => raw.includes(GS.seats[i].name.split(" ")[0])) || rndOf([1,2,3]);
       const penalty = /마시|마셔|원샷|잔|짠|술/.test(raw);
@@ -84,7 +84,7 @@ function orderGongsan(from, target, custom){
   $("gs-targets").innerHTML = "";
   const [ment, isPenalty] = custom || rndOf(GS_ORDERS);
   const F = GS.seats[from], T = GS.seats[target];
-  $("gs-center").innerHTML = custom ? `<b>${F.name}</b> 🫵 "${esc(ment)}" → <b>${T.name}</b>` : `<b>${F.name}</b> 🫵 "<b>${T.name}</b> 동무! ${ment}"`;
+  $("gs-center").innerHTML = custom ? `<b>${F.name}</b> → "${esc(ment)}" → <b>${T.name}</b>` : `<b>${F.name}</b> → "<b>${T.name}</b> 동무! ${ment}"`;
   bubbleSay(F, "동무!", 900);
   click('word'); hop(F);
   GS.timer = setTimeout(() => {
@@ -96,11 +96,11 @@ function orderGongsan(from, target, custom){
     const flub = flubRoll(target, 1 + GS.round*0.03);
     GS.holder = target;
     if(isPenalty){
-      bubbleSay(T, flub ? "(마시는 척...) 🤫" : "크윽... 🍺", 1200);
+      bubbleSay(T, flub ? "(마시는 척...)" : "크윽...", 1200);
       click('fail'); hop(T);
       $("msg-gs").textContent = flub ? `${T.name}... 잔이 그대로인데?` : `${T.name} 원샷! 게임은 계속된다...`;
     } else {
-      bubbleSay(T, flub ? "싫은데?" : custom ? ({ funny: "🎤 랄랄라~ 신난다!", scary: "...(마지못해 함)", sad: "흑... 알겠어요..." }[T.face] || "알갔습네다!") : "알갔습네다!", 1200);
+      bubbleSay(T, flub ? "싫은데?" : custom ? ({ funny: "랄랄라~ 신난다!", scary: "...(마지못해 함)", sad: "흑... 알겠어요..." }[T.face] || "알갔습네다!") : "알갔습네다!", 1200);
       click('word'); hop(T);
     }
     if(!T.isHuman) openCatch(T, flub, catchStd("msg-gs", failGongsan, () => { clearTimeout(GS.timer); GS.timer = setTimeout(nextGongsan, 1500); }));
@@ -124,7 +124,7 @@ function failGongsan(why){
   haltState(GS);
   $("gs-targets").innerHTML = "";
   showLose({ key: "gongsan", val: GS.round, loser: GS.seats[0], msgId: "msg-gs", restartId: "restart-gs-btn",
-    why, drink: "마시라우~ 🍺" });
+    why, drink: "마시라우~" });
 }
 $("restart-gs-btn").addEventListener("click", () => { stopGongsan(); startGongsan(); });
 

@@ -1,0 +1,214 @@
+.screen{background:var(--paper);word-break:keep-all;overflow-wrap:anywhere}
+.screen :is(h1,h2,strong),#rule-title{font-weight:400}
+.screen button{line-height:1.25}
+.screen :is(.sub,.msg),#rule-card li,#track p,#hint{line-height:1.5;text-wrap:pretty}
+.game-icon{width:1.25em;height:1.25em;vertical-align:middle;flex:none;margin-right:.32em}
+.game-heading,#generic-screen #gx-title{font-size:clamp(21px,5vw,28px);line-height:1.3}
+.explain-list button span:first-child{display:flex;align-items:center;gap:5px}
+.explain-list .game-icon{width:31px;height:31px}
+.ev-mark .game-icon{display:block;margin:0}
+#rule-intro{line-height:1.5;margin:4px 0 16px}
+#rule-actions{padding-top:6px}
+#rule-card{word-break:keep-all;overflow-wrap:anywhere}
+#rule-card b,.big-center b{font-weight:400;color:#a72c46}
+#chat-log{line-height:1.45;overflow-wrap:anywhere}
+.bubble{line-height:1.35}
+#rank-table td{line-height:1.45}
+#home-screen,#lesson-screen,#menu-screen,#start-screen,#explain-screen,#rank-screen{
+  background:#ffecd0 url(mt-floor.svg) center/550px auto repeat;
+}
+#home-screen{
+  background-image:url(mt-jacket.svg),url(mt-photo.svg),url(mt-snacks.svg),url(mt-drinks.svg),url(mt-floor.svg);
+  background-size:min(24vw,320px) auto,min(18vw,236px) auto,min(24vw,310px) auto,min(21vw,285px) auto,550px auto;
+  background-position:left top,right top,left bottom,right bottom,center;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;
+}
+#home-screen header{position:relative}
+#home-screen header strong,#home-rank{
+  background:#fff8eb;border:2px solid var(--ink);border-radius:16px;padding:4px 11px;
+}
+#home-screen .sheet{position:relative}
+#home-screen nav button{box-shadow:0 4px var(--ink),0 10px #a9614130}
+#lesson-screen .sheet{
+  padding:20px;background:#fffaf0;border-radius:28px;border:2px solid #543842;
+  box-shadow:0 5px #52394c;
+}
+#lesson-screen #stage{
+  background:#ffe6c0 url(mt-room.svg) center/100% 100% no-repeat;
+  padding:28px 0 6px;gap:10px;overflow:hidden;
+}
+#stage>div:last-child{
+  background:#fffdf4;border:2px solid var(--ink);border-radius:16px;padding:8px 3px;
+}
+.seat-table{
+  background:#ffe7c2 url(mt-room.svg) top center/100% 87% no-repeat;
+  border:2px solid var(--ink);
+}
+.pov-deco{
+  background:repeating-linear-gradient(0deg,#ffc388 0 30px,#efaa73 30px 32px);
+}
+.seat-table:before{
+  content:"";position:absolute;inset:auto 0 0;height:40%;z-index:3;
+  background:url(mt-table.svg) center bottom/100% auto no-repeat;pointer-events:none;
+}
+@media(max-width:560px){
+  #lesson-screen .sheet{padding:10px;border-radius:19px;gap:10px}
+  #lesson-screen{padding:8px}
+  #home-screen header strong{font-size:24px;padding:4px 8px}
+  #home-screen header strong svg{width:32px}
+  #home-screen #home-rank{font-size:15px;min-height:40px}
+  #home-screen{padding:28px 14px 42px}
+  #home-screen .sheet{gap:16px}
+  #home-screen .cover{padding:19px 10px 16px}
+  #home-screen nav button{padding:12px 16px;font-size:20px}
+  #home-screen nav svg{width:34px}
+  #home-screen #begin{font-size:21px;padding:12px 5px}
+  #lesson-screen .options{gap:4px}
+}
+@media(max-width:350px){
+  #lesson-screen .sheet{padding:7px}
+  #lesson-screen .options label,#lesson-screen .options select{font-size:14px}
+  #lesson-screen #steps button{font-size:15px;padding:2px}
+  #lesson-screen #bars b{font-size:13px}
+  #lesson-screen .actions button{font-size:17px;padding:6px}
+  #lesson-screen header{gap:0}
+  #lesson-screen #lesson-game{font-size:14px}
+  #lesson-screen .options input{width:15px;height:15px}
+  #lesson-screen .options label{gap:2px}
+  #lesson-screen #track{font-size:15px}
+  #lesson-screen #track p{font-size:13px}
+}
+@media(max-width:560px) and (max-height:735px){
+  #home-screen{padding:14px 12px 22px}
+  #home-screen .sheet,#home-screen nav{gap:12px}
+  #home-screen .cover{padding:14px 8px}
+  #home-screen .band{margin-top:35px;max-width:298px}
+  #home-screen nav button{padding:9px 14px;font-size:18px}
+  #home-screen nav svg{width:28px}
+  #lesson-screen .sheet{gap:7px}
+  #lesson-screen #stage{padding:20px 0 4px}
+  #lesson-screen #stage>div:last-child{padding:4px 2px}
+}
+.learn{justify-content:flex-start;padding:18px}
+.learn [hidden]{display:none !important}
+.sheet{width:min(100%,500px);margin:auto;display:grid;gap:14px;grid-template-columns:100%}
+.learn header,.options,.actions,#steps,#teachers,#stage,#track{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.learn header strong{font-size:32px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
+.learn header strong svg{width:42px;fill:currentColor}
+.learn button{min-height:46px;padding:9px 14px;color:var(--ink);font-size:20px;background:#fffefa}
+.learn header button,#track button{font-size:17px;border:0;box-shadow:none;background:none;padding:6px}
+.learn button.primary,#tap-btn{background:#ff6956;color:var(--ink)}
+#home-rank{display:flex;align-items:center;gap:6px}
+#home-screen button svg{stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2.8}
+#home-rank svg{width:26px}
+#home-screen .sheet{gap:22px}
+.cover{
+  border:3px solid var(--ink);border-radius:32px;box-shadow:0 5px 0;
+  background:#ffe7c2;padding:28px 18px 24px;overflow:hidden;position:relative;isolation:isolate;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.cover h1{
+  position:relative;font-size:clamp(25px,7vw,38px);font-weight:400;letter-spacing:-.5px;
+  background:#465c9e;color:#fffaf0;padding:6px 10% 5px;line-height:1.1;
+  box-shadow:0 3px #bc937f;border:2px solid var(--ink);transform:rotate(-2deg);
+}
+.cover h1:before,.cover h1:after{
+  content:"";position:absolute;top:-4px;width:31px;height:13px;background:#ffcf68ed;
+}
+.cover h1:before{left:-12px;transform:rotate(-29deg)}
+.cover h1:after{right:-12px;transform:rotate(29deg)}
+.cover:before{
+  content:"";position:absolute;inset:32% 0 0;z-index:-2;
+  background:url(mt-room.svg) top center/100% 100% no-repeat;
+}
+.cover:after{
+  content:"";position:absolute;bottom:-19%;left:-12%;width:124%;height:46%;z-index:-1;
+  background:#ffbe84;border:3px solid var(--ink);border-radius:50%;
+}
+.cover p{font-size:clamp(15px,4.2vw,19px);margin-top:9px;line-height:1.45;color:#67412d}
+.band{position:relative;width:100%;max-width:446px;margin:46px 0 0}
+
+#teachers{justify-content:center;align-items:end;gap:0}
+#teachers .doodle{width:32%;height:auto;transform-origin:bottom}
+#teachers .doodle:nth-child(2){width:39%;margin:0 -5%;z-index:1}
+#teachers .doodle svg{display:block;animation:bop 1.4s ease-in-out infinite;transform-origin:50% 100%}
+#teachers .doodle:nth-child(2) svg{animation-delay:-.7s}
+@keyframes bop{50%{transform:translateY(-4px) rotate(-2deg)}}
+#begin{position:relative;z-index:2;width:96%;margin-top:-1%;font-size:24px;padding:15px 4px;border-radius:19px;background:var(--ink);color:white;box-shadow:0 4px #b88a42}
+#begin::before{content:"";display:inline-block;border:8px solid transparent;border-left:13px solid var(--hl);margin-right:6px}
+#home-screen nav{display:grid;gap:15px}
+#home-screen nav button{display:flex;align-items:center;gap:18px;text-align:left;padding:17px 20px;font-size:22px;border-radius:22px}
+#home-screen nav svg{width:40px;flex:none}
+#home-screen nav button::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg);margin-left:auto}
+#home-screen #party{background:#ffc4b4}
+@media(min-width:860px){
+  #home-screen .sheet{width:min(96%,954px);grid-template-columns:1.35fr 1fr;gap:30px}
+  #home-screen header{grid-column:1/-1}
+  #home-screen nav{gap:22px;grid-template-rows:repeat(3,1fr)}
+  #home-screen nav button{padding:20px 26px;font-size:25px}
+  #home-screen nav svg{width:50px}
+}
+.learn select{font:400 18px Jua,sans-serif;background:var(--paper);border:2px solid;border-radius:10px;padding:6px;color:var(--ink);min-height:40px;min-width:0}
+.game-picker{position:relative;width:min(62%,260px)}
+#lesson-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:19px}
+#lesson-game{width:100%;padding-left:40px;text-overflow:ellipsis}
+#steps{gap:3px;background:#f4e9d9;padding:4px;border-radius:16px}
+#steps button{flex:1;border:none;box-shadow:none;border-radius:13px;padding:4px;font-size:clamp(16px,4.6vw,21px)}
+#steps [aria-pressed=true]{background:var(--ink);color:white}
+.options{flex-wrap:wrap;gap:6px}
+.options label{display:flex;align-items:center;gap:4px;font-size:18px;min-height:38px}
+.options input{accent-color:var(--soju);width:18px;height:18px}
+#stage{justify-content:center;gap:18px;background:#ffdf75;border-radius:22px;padding:19px 0 7px}
+#stage>div:last-child{width:50%}
+#cue{font-weight:400;font-size:clamp(26px,7vw,36px)}
+#move{font-size:19px;min-height:1.3em;line-height:1.3;margin-top:4px}
+#bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#bars div{border:2px solid #d2cdbd;border-radius:11px;display:grid;align-content:center;gap:3px;min-height:54px;background:var(--paper);padding:5px 0;line-height:1.22;transition:transform .13s}
+#bars small{color:#615f57;font:bold 12px system-ui}
+#bars b{font-weight:400;font-size:clamp(14px,4.25vw,21px);letter-spacing:-.6px}
+#bars .call{background:#fff0a2;border-color:#d2ad39}
+#bars .now{background:var(--ink);color:white;border-color:var(--ink);transform:translateY(-3px)}
+#bars .now small{color:white}
+#bars .wrong{background:#ffc7c4;border-color:#b1352d}
+#bars .correct{background:#d1efd9;border-color:var(--soju)}
+#hint{font-size:18px;text-wrap:balance}
+#strike{height:68px;touch-action:none;font-size:24px}
+#strike:disabled{background:#e2e0d6;color:#686456;box-shadow:none}
+.actions button{flex:1}
+#track{justify-content:center;flex-wrap:wrap;font-size:17px;gap:6px 12px}
+#track-name{overflow-wrap:anywhere}
+#track label{position:relative;text-decoration:underline;cursor:pointer;padding:6px}
+#track input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#track label:focus-within{outline:2px solid}
+#track p{width:100%;color:#626158;font:14px/1.5 system-ui,sans-serif}
+#rule-actions{gap:10px;flex-wrap:wrap}
+#rule-actions button{padding:8px 12px}
+@media(max-height:800px),(max-width:380px){
+  .learn{padding:10px}
+  #home-screen .sheet{gap:16px}
+  #home-screen nav button{padding:11px 14px;font-size:19px;gap:12px}
+  #home-screen nav svg{width:33px}
+  #begin{font-size:21px;padding:11px 4px}
+  .sheet{gap:10px}
+  #stage .doodle{width:72px;height:78px}
+  #bars div{min-height:44px}
+  .options select{font-size:16px;padding:3px}
+  #hint{font-size:17px}
+  .options label{font-size:16px}
+  .learn header button{font-size:16px}
+  #track{gap:2px 8px}
+}
+@media(max-width:380px){
+  #lesson-game{font-size:15px;padding-left:31px}
+  #lesson-icon{left:7px;font-size:16px}
+  .learn header{gap:3px}
+  #bars div{padding:3px 0;gap:2px}
+  #bars b{font-size:14px}
+  .beat-dot .body-icon{font-size:11px}
+  .explain-list button{font-size:17px;padding:11px 8px}
+  .explain-list .tg{font-size:13px}
+  .explain-list .game-icon{width:25px;height:25px;margin:0}
+  #rule-actions button{font-size:17px}
+}

@@ -2,14 +2,14 @@
 (() => {
 
 registerGxGame(
-  {key:"hunmin", emj:"🔤", nm:"훈민정음", tg:"단어 순발력",
+  {key:"hunmin", nm:"훈민정음", tg:"단어 순발력",
     intro:"훈~민정음 훈~민정음!",
     rules:["술래가 외친 <b>자음 두 개</b>로 시작하는 단어를 대라!",
-      "💬 <b>채팅으로 직접 쳐서</b> 답해! (예: ㄱㅂ → 가방, 고백...)",
+      "<b>채팅으로 직접 쳐서</b> 답해! (예: ㄱㅂ → 가방, 고백...)",
       "이미 나온 단어, 틀린 자음 단어 = 탈락!",
-      "시간이 <b>점점 짧아져!</b> ⚡"],
+      "시간이 <b>점점 짧아져!</b>"],
     recLabel: v => `${v}라운드 생존`},
-  /* 엔진 설정 */ { title:"🔤 훈민정음", flub:true, start(GX){ GX.data.used=new Set(); hunminRound(GX); } }
+  /* 엔진 설정 */ { title:"훈민정음", flub:true, start(GX){ GX.data.used=new Set(); hunminRound(GX); } }
 );
 
 /* ---- 훈민정음 ---- */
@@ -24,7 +24,7 @@ const HUNMIN_BANK = {
 /* 단어의 초성 (한글이 아니면 ?) */
 const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 function choOf(w){ return [...w].map(c => { const k = c.charCodeAt(0) - 0xAC00; return k >= 0 && k < 11172 ? CHO[Math.floor(k/588)] : "?"; }).join(""); }
-/* 내 다음엔 콤이 한 명이 같은 자음으로 받는다. 틀리면 이미 나온 단어나 다른 자음 단어 */
+/* 내 다음엔 친구 한 명이 같은 자음으로 받는다. 틀리면 이미 나온 단어나 다른 자음 단어 */
 function hunminNpc(GX, combo){
   const idx = rndOf([1,2,3]);
   GX.seats.forEach((p,i)=>p.el.classList.toggle("turn", i===idx));
@@ -45,7 +45,7 @@ function hunminRound(GX){
   const combo = rndOf(Object.keys(HUNMIN_BANK));
   $("gx-center").innerHTML = `술래: "<b>${combo}</b>!" 엄지를 세웠다... 시작하는 단어를 외쳐라!`;
   $("gx-controls").innerHTML = "";
-  $("gx-center").innerHTML = `술래: "<b>${combo}</b>!" 💬 <b>${combo}</b>로 시작하는 단어를 채팅으로 쳐!`;
+  $("gx-center").innerHTML = `술래: "<b>${combo}</b>!" <b>${combo}</b>로 시작하는 단어를 채팅으로 쳐!`;
   askChat(`${combo}로 시작하는 단어 (엔터)`, raw => {
     if(!GX || GX.over) return;
     const w = raw.replace(/\s/g, "");

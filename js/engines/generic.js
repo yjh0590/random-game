@@ -2,7 +2,7 @@
 addScreen(/*html*/ `
 <div id="generic-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div id="gx-title" style="font-size:28px;font-weight:700;"></div>
+  <div id="gx-title"></div>
   <div id="gx-center" class="big-center"></div>
   <div class="timer-wrap"><div id="bar-gx" class="timer-bar"></div></div>
   <div id="table-gx" class="seat-table"></div>
@@ -29,12 +29,12 @@ function startGeneric(key){
   const cfg = GXGAMES[key];
   GX = { key, cfg, seats: buildSeats("table-gx"), over:false, round:0,
     raf:0, timer:0, deadline:0, limit:0, onTimeout:null, data:{} };
-  $("gx-title").textContent = cfg.title;
+  $("gx-title").innerHTML = gameIcon(key) + cfg.title;
   $("gx-center").innerHTML = "";
   $("msg-gx").textContent = "";
   $("gx-controls").innerHTML = "";
   $("restart-gx-btn").classList.add("hidden");
-  /* 콤이를 직접 톡 눌러 가리킬 수 있게 (gxAim) */
+  /* 친구를 직접 톡 눌러 가리킬 수 있게 (gxAim) */
   GX.seats.forEach((s, i) => s.el.addEventListener("click", () => { if(i && GX && GX.input && GX.input.seat) GX.input.seat(i); }));
   GX.raf = requestAnimationFrame(gxLoop);
   GX.timer = setTimeout(() => cfg.start(GX), 900);
@@ -68,11 +68,11 @@ function gxBtn(label, onClick, cls=""){
   $("gx-controls").appendChild(b);
   return b;
 }
-/* 콤이 실수 잡기 (GX용). 잡으면 onCaught, 못 잡거나 멀쩡한 콤이를 잡으면 내가 짐 */
+/* 친구 실수 잡기 (GX용). 잡으면 onCaught, 못 잡거나 멀쩡한 친구를 잡으면 내가 짐 */
 function gxCatch(GX, idx, flub, rec, onCaught = () => {}){
   openCatch(GX.seats[idx], flub, catchStd("msg-gx", why => gxFail(why, rec), onCaught));
 }
-/* 콤이 차례: act(flub)로 행동을 보여주고 delay 뒤 next. 그 사이에 🚨로 잡을 수 있다.
+/* 친구 차례: act(flub)로 행동을 보여주고 delay 뒤 next. 그 사이에로 잡을 수 있다.
    act가 true/false를 돌려주면 그 값이 실제로 틀렸는지가 된다 (틀릴 수 없는 상황 등) */
 function gxNpc(GX, idx, act, next, delay, rec){
   let flub = flubRoll(idx, 1 + GX.round*0.03);
@@ -113,14 +113,14 @@ $("generic-screen").addEventListener("pointerup", e => {
 });
 const ARROW_SEAT = { ArrowLeft: 1, ArrowUp: 2, ArrowRight: 3 };
 const SWIPE_SEAT = { left: 1, up: 2, right: 3 };
-/* 가리키기: 콤이를 직접 톡 / 그쪽으로 쓸기 / ← ↑ →. withMe면 "🙋 나!"(↓)도 고를 수 있다 */
+/* 가리키기: 친구를 직접 톡 / 그쪽으로 쓸기 / ← ↑ →. withMe면 "나!"(↓)도 고를 수 있다 */
 function gxAim(onPick, title = "누구?", withMe = false){
   const pick = i => { if(i === undefined) return; gxInput(null); click('thumb'); onPick(i); };
   const keyOf = e => e.key === "ArrowDown" && withMe ? 0 : ARROW_SEAT[e.key];
   gxInput({ seat: pick, swipe: d => pick(d === "down" && withMe ? 0 : SWIPE_SEAT[d]),
     key: e => keyOf(e) !== undefined ? (pick(keyOf(e)), true) : false },
-    `${title} 👉 콤이를 <b>직접 톡!</b> (쓸기 · 화살표 키도 OK)`);
-  if(withMe) gxBtn("🙋 나!", () => pick(0));
+    `${title} 친구를 <b>직접 톡!</b> (쓸기 · 화살표 키도 OK)`);
+  if(withMe) gxBtn("나!", () => pick(0));
 }
 /* 예측: 누가 걸릴지 ms 안에 찍는다. 맞히면 onRight(), 틀리거나 늦으면 내가 마신다 */
 function gxPredict(GX, ans, ms, rec, onRight){

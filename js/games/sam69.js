@@ -2,24 +2,24 @@
 (() => {
 
 registerGxGame(
-  {key:"sam69", emj:"🔢", nm:"369게임", tg:"숫자·박수",
+  {key:"sam69", nm:"369게임", tg:"숫자·박수",
     intro:"369~ 369! 369~ 369!",
-    rules:["1부터 순서대로 숫자를 하나씩 말해! ⌨️ <b>스페이스 = 짝 · 엔터 = 말하기</b>",
+    rules:["1부터 순서대로 숫자를 하나씩 말해! <b>스페이스 = 짝 · 엔터 = 말하기</b>",
       "숫자에 <b>3, 6, 9</b>가 들어간 자릿수만큼 <b>박수</b>로 대신해!",
       "말해야 할 때 박수 치거나, 박수 쳐야 할 때 말하면 탈락!",
-      "속도가 <b>점점 빨라져!</b> ⚡"],
+      "속도가 <b>점점 빨라져!</b>"],
     recLabel: v => `숫자 ${v}까지`},
-  /* 엔진 설정 */ { title:"🔢 369게임", flub:true, start(GX){ GX.data.n=0; GX.data.turn=0; sam69Round(GX); } }
+  /* 엔진 설정 */ { title:"369게임", flub:true, start(GX){ GX.data.n=0; GX.data.turn=0; sam69Round(GX); } }
 );
 registerGxGame(
-  {key:"ultra69", emj:"🌀", nm:"울트라 369게임", tg:"음절·박수·헬",
+  {key:"ultra69", nm:"울트라 369게임", tg:"음절·박수·헬",
     intro:"369 369! 울트라 369!",
-    rules:["숫자를 <b>하나 둘 셋...</b> 한 음절씩 끊어서 돌아가며 말해! ⌨️ <b>스페이스 = 짝 · 엔터 = 말하기</b>",
+    rules:["숫자를 <b>하나 둘 셋...</b> 한 음절씩 끊어서 돌아가며 말해! <b>스페이스 = 짝 · 엔터 = 말하기</b>",
       "3, 6, 9가 들어간 숫자의 음절은 <b>박수</b>로 대신!",
       "예: 여섯 → \"여\"도 짝, \"섯\"도 짝!",
-      "속도가 <b>점점 빨라져!</b> ⚡ 뇌 정지 주의 🧠💥"],
+      "속도가 <b>점점 빨라져!</b> 뇌 정지 주의"],
     recLabel: v => `음절 ${v}개`},
-  /* 엔진 설정 */ { title:"🌀 울트라 369게임", flub:true, start(GX){ GX.data.idx=0; GX.data.turn=0; ultra69Round(GX); } }
+  /* 엔진 설정 */ { title:"울트라 369게임", flub:true, start(GX){ GX.data.idx=0; GX.data.turn=0; ultra69Round(GX); } }
 );
 
 /* ---- 369게임 · 울트라 369게임 ---- */
@@ -37,8 +37,8 @@ function samKeys(GX, clap, rec){
   GX.input = { key: e => {
     const b = $("gx-controls").querySelector("button");
     if(!b) return false;
-    if(e.code === "Space"){ clap ? b.click() : (GX.input = null, gxFail("말해야 할 때 박수를 쳤다! 👏", rec)); return true; }
-    if(e.key === "Enter"){ clap ? (GX.input = null, gxFail("박수 쳐야 할 때 말했다! 🗣️", rec)) : b.click(); return true; }
+    if(e.code === "Space"){ clap ? b.click() : (GX.input = null, gxFail("말해야 할 때 박수를 쳤다!", rec)); return true; }
+    if(e.key === "Enter"){ clap ? (GX.input = null, gxFail("박수 쳐야 할 때 말했다!", rec)) : b.click(); return true; }
     return false;
   } };
 }

@@ -2,24 +2,24 @@
 (() => {
 
 registerGxGame(
-  {key:"janchigi", emj:"🍶", nm:"잔치기", tg:"방향 조작",
+  {key:"janchigi", nm:"잔치기", tg:"방향 조작",
     intro:"잔치기 잔치기 짠짠짠!",
     rules:["잔을 치는 횟수로 신호를 줘: <b>1번</b>=진행 / <b>2번</b>=역방향 / <b>3번</b>=점프!",
       "내 차례엔 시간 안에 몇 번 칠지 골라야 해.",
-      "시간이 <b>점점 짧아져!</b> ⚡",
+      "시간이 <b>점점 짧아져!</b>",
       "타이밍 놓치면 벌칙!"],
     recLabel: v => `${v}라운드 생존`},
-  /* 엔진 설정 */ { title:"🍶 잔치기", speed:false, flub:true, start(GX){ GX.data.idx=0; GX.data.dir=1; janchigiRound(GX); } }
+  /* 엔진 설정 */ { title:"잔치기", speed:false, flub:true, start(GX){ GX.data.idx=0; GX.data.dir=1; janchigiRound(GX); } }
 );
 registerGxGame(
-  {key:"janchigi2", emj:"⚡", nm:"잔치기 (스피드)", tg:"방향 조작·헬",
+  {key:"janchigi2", nm:"잔치기 (스피드)", tg:"방향 조작·헬",
     intro:"잔치기 잔치기 잔잔치기!",
     rules:["잔치기와 규칙은 같지만 <b>훨씬 빠르게</b> 진행돼!",
       "1번=진행 / 2번=역방향 / 3번=점프!",
-      "반사신경 테스트 🔥",
+      "반사신경 테스트",
       "타이밍 놓치면 벌칙!"],
     recLabel: v => `${v}라운드 생존`},
-  /* 엔진 설정 */ { title:"⚡ 잔치기 (스피드)", speed:true, flub:true, start(GX){ GX.data.idx=0; GX.data.dir=1; janchigiRound(GX); } }
+  /* 엔진 설정 */ { title:"잔치기 (스피드)", speed:true, flub:true, start(GX){ GX.data.idx=0; GX.data.dir=1; janchigiRound(GX); } }
 );
 
 /* ---- 잔치기 (+ 스피드 변형) ---- */
@@ -38,7 +38,7 @@ function janchigiRound(GX){
   const decay = GX.cfg.speed ? 40 : 90;
   if(cur===0){
     $("gx-center").innerHTML = `네 차례! 잔을 쳐라 — <b>1번</b> 진행 · <b>2번</b> 역방향 · <b>3번</b> 점프`;
-    gxMash("🍶 잔 치기!", n => {
+    gxMash("잔 치기!", n => {
       if(n > 3) return gxFail(`${"탁".repeat(n)}...? ${n}번은 없는 신호다!`, GX.round-1);
       praise(GX.seats[0], ["진행!", "역방향!", "점프!"][n-1]);
       janchigiStep(GX, n); resolveJanchigi(GX);

@@ -2,12 +2,12 @@
 (() => {
 
 registerGame(
-  {key:"subway", emj:"🚇", nm:"지하철", tg:"지식",
+  {key:"subway", nm:"지하철", tg:"지식",
     intro:"지하철~ 지하철! 몇호선~ 몇호선! 덜컹덜컹 아 밀지 마세요~",
     rules:["정해진 호선에 <b>실제로 있는 역</b>을 돌아가며 외쳐!",
       "없는 역, 이미 나온 역, 시간 초과 = 벌칙!",
       "노선: 서울 2호선 / 인천 1호선 (인천대입구역 있음 ㅎㅎ)",
-      "제한 시간이 <b>점점 짧아져!</b> ⚡"],
+      "제한 시간이 <b>점점 짧아져!</b>"],
     recLabel: v => `역 ${v}개`},
   /* 엔진 */ { start: startSubway, stop: stopSubway }
 );
@@ -16,7 +16,7 @@ registerGame(
 addScreen(/*html*/ `
 <div id="subway-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div style="font-size:28px;font-weight:700;">🚇 지하철 게임</div>
+  <div class="game-heading">${gameIcon("subway")}지하철 게임</div>
   <div id="sub-line-pick" class="btn-row">
     <div class="sub" style="width:100%;">지하철~ 지하철! 몇호선~ 몇호선! 노선을 골라!</div>
     <button class="btn-green" data-line="line2">서울 2호선</button>
@@ -39,10 +39,10 @@ addScreen(/*html*/ `
 
 /* ================= 지하철 ================= */
 const SUBWAY_LINES = {
-  line2: { name:"서울 2호선 🟢", stations:[
+  line2: { name:"서울 2호선", stations:[
     "시청","을지로입구","을지로3가","을지로4가","동대문역사문화공원","신당","상왕십리","왕십리","한양대","뚝섬","성수","건대입구","구의","강변","잠실나루","잠실","잠실새내","종합운동장","삼성","선릉","역삼","강남","교대","서초","방배","사당","낙성대","서울대입구","봉천","신림","신대방","구로디지털단지","대림","신도림","문래","영등포구청","당산","합정","홍대입구","신촌","이대","아현","충정로",
     "용답","신답","용두","신설동","도림천","양천구청","신정네거리","까치산"] },
-  incheon1: { name:"인천 1호선 🔵", stations:[
+  incheon1: { name:"인천 1호선", stations:[
     "계양","귤현","박촌","임학","계산","경인교대입구","작전","갈산","부평구청","부평시장","부평","동수","부평삼거리","간석오거리","인천시청","예술회관","인천터미널","문학경기장","선학","신연수","원인재","동춘","동막","캠퍼스타운","테크노파크","지식정보단지","인천대입구","센트럴파크","국제업무지구","송도달빛축제공원"] }
 };
 let SB = null;
@@ -110,7 +110,7 @@ function endSubwayAllUsed(){
   cancelAnimationFrame(SB.raf);
   $("sub-input").disabled = true; $("sub-say").disabled = true;
   saveRec("subway", SB.usedList.length, gamesByKey.subway.recLabel);
-  $("msg-sub").innerHTML = `🎉 노선의 역이 전부 나왔다! 다 같이 짠~ 🍻
+  $("msg-sub").innerHTML = `노선의 역이 전부 나왔다! 다 같이 짠~
     <span class="record-line">이번 판: 역 ${SB.usedList.length}개 · 최고 기록 ${REC.subway.label}</span>`;
   $("restart-sub-btn").classList.remove("hidden");
 }

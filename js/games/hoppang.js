@@ -2,12 +2,12 @@
 (() => {
 
 registerGame(
-  {key:"hoppang", flub:true, emj:"🥟", nm:"호빵찐빵", tg:"007빵식",
+  {key:"hoppang", flub:true, nm:"호빵찐빵", tg:"007빵식",
     intro:"호! 빵~ 찐~빵 대빵!",
     rules:["한 글자씩 지목하며 넘긴다: 호→빵 / 찐→빵 / 대→빵",
       "<b>내가 지목당하면</b> 다음 글자를 눌러!",
-      "마지막 \"빵!\"을 맞으면 조합에 따라 반응: <b>호빵</b>=당사자만 [😱으악!] / <b>찐빵</b>=당사자 빼고 양옆 / <b>대빵</b>=당사자 빼고 전원!",
-      "내가 반응조면 [😱으악!], 아니면 <b>가만히!</b> 점점 빨라져 ⚡"],
+      "마지막 \"빵!\"을 맞으면 조합에 따라 반응: <b>호빵</b>=당사자만 [으악!] / <b>찐빵</b>=당사자 빼고 양옆 / <b>대빵</b>=당사자 빼고 전원!",
+      "내가 반응조면 [으악!], 아니면 <b>가만히!</b> 점점 빨라져"],
     recLabel: v => `${v}라운드 생존`},
   /* 엔진 */ { start: startHoppang, stop: stopHoppang }
 );
@@ -16,7 +16,7 @@ registerGame(
 addScreen(/*html*/ `
 <div id="hoppang-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div style="font-size:28px;font-weight:700;">🥟 호빵찐빵</div>
+  <div class="game-heading">${gameIcon("hoppang")}호빵찐빵</div>
   <div id="hp-center" class="big-center">호! 빵~ 찐~빵 대빵!</div>
   <div class="timer-wrap"><div id="bar-hp" class="timer-bar"></div></div>
   <div id="table-hp" class="seat-table"></div>
@@ -26,7 +26,7 @@ addScreen(/*html*/ `
     <button data-syl="빵">빵!</button>
     <button data-syl="찐">찐!</button>
     <button data-syl="대">대!</button>
-    <button data-syl="으악" class="btn-berry">😱 으악!</button>
+    <button data-syl="으악" class="btn-berry">으악!</button>
   </div>
   <button id="restart-hp-btn" class="hidden btn-green">다시 하기</button>
 </div>
@@ -44,7 +44,7 @@ function startHoppang(){
     limit: 2400, deadline: 0, raf: 0, timer: 0 };
   $("msg-hp").textContent = "";
   $("restart-hp-btn").classList.add("hidden");
-  $("hp-center").innerHTML = "호! 빵~ 찐~빵 대빵! 🥟";
+  $("hp-center").innerHTML = "호! 빵~ 찐~빵 대빵!";
   HP.timer = setTimeout(nextHpRound, 1000);
   HP.raf = requestAnimationFrame(loopHoppang);
 }
@@ -67,7 +67,7 @@ function hpChainStep(){
   if(from !== 0 && Math.random() < 0.42) target = 0;
   HP.target = target;
   HP.seats.forEach((p,i) => p.el.classList.toggle("turn", i === from));
-  $("hp-center").innerHTML = `<b>${HP.seats[from].name}</b> 👉 <b>${HP.seats[target].name}</b> "<b>${syl}!</b>"`;
+  $("hp-center").innerHTML = `<b>${HP.seats[from].name}</b> → <b>${HP.seats[target].name}</b> "<b>${syl}!</b>"`;
   click('word'); hop(HP.seats[from]);
   const isLast = (HP.step === len - 1);
   if(target === 0 && !isLast){
@@ -98,9 +98,9 @@ function hpReaction(target){
   HP.phase = "react";
   HP.reactNeed = meIn;
   $("hp-center").innerHTML = `조합은... <b>${comboName}</b>!! (빵 맞은 사람: <b>${HP.seats[target].name}</b>)`;
-  $("msg-hp").textContent = meIn ? "너도 반응조다! [😱 으악!]" : "너는 아니다... 가만히!";
+  $("msg-hp").textContent = meIn ? "너도 반응조다! [으악!]" : "너는 아니다... 가만히!";
   const odd = rndOf([1,2,3]), flub = flubRoll(odd);
-  const reactors = [1,2,3].filter(i => group.includes(i) !== (flub && i === odd));   // 틀린 콤이는 반대로 행동
+  const reactors = [1,2,3].filter(i => group.includes(i) !== (flub && i === odd));   // 틀린 친구는 반대로 행동
   reactors.forEach((i,k) => setTimeout(() => { if(HP && !HP.over) { bubbleSay(HP.seats[i], "으악!!", 900); hop(HP.seats[i]); } }, 250 + k*100));
   openCatch(HP.seats[odd], flub, catchStd("msg-hp", failHoppang));
   HP.limit = Math.max(900, 2200 - 90 * HP.round);
@@ -130,7 +130,7 @@ document.querySelectorAll("#hp-controls button").forEach(b => {
       HP.timer = setTimeout(hpChainStep, 250);
     } else if(HP.phase === "react"){
       if(HP.reactNeed){
-        if(syl !== "으악") return failHoppang("반응조는 [😱 으악!]을 눌러야지!");
+        if(syl !== "으악") return failHoppang("반응조는 [으악!]을 눌러야지!");
         bubbleSay(HP.seats[0], "으악!!", 900);
         click('word'); hop(HP.seats[0]);
         HP.deadline = 0; HP.reactNeed = false;

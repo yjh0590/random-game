@@ -2,14 +2,14 @@
 (() => {
 
 registerGxGame(
-  {key:"record", emj:"🎵", nm:"레코드 게임", tg:"릴레이·지식",
+  {key:"record", nm:"레코드 게임", tg:"릴레이·지식",
     intro:"레코드~ 레코드~ 칙칙폭폭!",
     rules:["아무 노래 <b>제목</b>이나 대며 릴레이!",
       "이미 나온 제목은 다시 말하면 안 돼.",
       "시간 초과되면 벌칙!",
       "가사가 아니라 <b>제목만</b> 말하면 돼."],
     recLabel: v => `제목 ${v}개`},
-  /* 엔진 설정 */ { title:"🎵 레코드 게임", flub:true, start(GX){ GX.data.used=new Set(); GX.data.turn=0; recordRound(GX); } }
+  /* 엔진 설정 */ { title:"레코드 게임", flub:true, start(GX){ GX.data.used=new Set(); GX.data.turn=0; recordRound(GX); } }
 );
 
 /* ---- 레코드 게임 ---- */
@@ -20,7 +20,7 @@ function recordRound(GX){
   const cur = GX.data.turn;
   GX.seats.forEach((p,i)=>p.el.classList.toggle("turn", i===cur));
   if(cur===0){
-    $("gx-center").innerHTML = "노래 제목을 하나 대라! 💬 <b>채팅으로 쳐!</b> (중복 불가)";
+    $("gx-center").innerHTML = "노래 제목을 하나 대라! <b>채팅으로 쳐!</b> (중복 불가)";
     askChat("노래 제목 (엔터)", raw => {
       if(!GX || GX.over) return;
       if(GX.data.used.has(raw)) return gxFail(`"${esc(raw)}"는 이미 나왔다!`, GX.round-1);
