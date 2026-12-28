@@ -2,12 +2,12 @@
 (() => {
 
 registerGame(
-  {key:"shoot", emj:"⚽", nm:"슛돌이", tg:"눈치 기립",
-    intro:"🎵 날아라~ 슛돌이~ (혼자 왔어요→넷이 왔어요)",
+  {key:"shoot", nm:"슛돌이", tg:"눈치 기립",
+    intro:"날아라~ 슛돌이~ (혼자 왔어요→넷이 왔어요)",
     rules:["노래에 맞춰 \"혼자 왔어요\"→\"둘이\"→\"셋이\"→\"넷이 왔어요\" 인원수만큼 <b>일어나야</b> 해!",
-      "콤이들이 눈치보며 일어난다... 숫자를 세서 <b>내가 일어나야 맞으면</b> [🙋 일어나기!]",
+      "친구들이 눈치보며 일어난다... 숫자를 세서 <b>내가 일어나야 맞으면</b> [일어나기!]",
       "이미 인원이 찼는데 일어나면 탈락! 모자란데 앉아있어도 탈락!",
-      "제한 시간이 <b>점점 짧아져!</b> ⚡"],
+      "제한 시간이 <b>점점 짧아져!</b>"],
     recLabel: v => `${v}소절 생존`},
   /* 엔진 */ { start: startShoot, stop: stopShoot }
 );
@@ -16,12 +16,12 @@ registerGame(
 addScreen(/*html*/ `
 <div id="shoot-screen" class="screen hidden">
   <button class="btn-small back-corner" data-menu>← 메뉴</button>
-  <div style="font-size:28px;font-weight:700;">⚽ 슛돌이</div>
-  <div id="st-center" class="big-center">🎵 날아라~ 슛돌이~</div>
+  <div class="game-heading">${gameIcon("shoot")}슛돌이</div>
+  <div id="st-center" class="big-center">날아라~ 슛돌이~</div>
   <div class="timer-wrap"><div id="bar-st" class="timer-bar"></div></div>
   <div id="table-st" class="seat-table"></div>
   <div id="msg-st" class="msg"></div>
-  <button id="st-stand" class="btn-berry" style="font-size:26px;padding:12px 36px;">🙋 일어나기!</button>
+  <button id="st-stand" class="btn-berry" style="font-size:26px;padding:12px 36px;">일어나기!</button>
   <button id="restart-st-btn" class="hidden btn-green">다시 하기</button>
 </div>
 `);
@@ -36,7 +36,7 @@ function startShoot(){
     limit: 4000, deadline: 0, raf: 0, timer: 0, timers: [] };
   $("msg-st").textContent = "";
   $("restart-st-btn").classList.add("hidden");
-  $("st-center").innerHTML = "🎵 날아라~ 슛돌이~ ⚽";
+  $("st-center").innerHTML = "날아라~ 슛돌이~";
   ST.timer = setTimeout(nextVerse, 1100);
   ST.raf = requestAnimationFrame(loopShoot);
 }
@@ -47,7 +47,7 @@ function nextVerse(){
   ST.need = ((ST.verse - 1) % 4) + 1;   // 1→2→3→4 반복
   ST.meStand = false;
   ST.seats.forEach(s => s.el.classList.remove("stand","turn"));
-  $("st-center").innerHTML = `🎵 "<b>${ST_SONG[ST.need - 1]}</b>" (${ST.need}명 일어나야 해!)`;
+  $("st-center").innerHTML = `"<b>${ST_SONG[ST.need - 1]}</b>" (${ST.need}명 일어나야 해!)`;
   $("msg-st").textContent = "눈치를 봐라... 몇 명이 일어나나?";
   ST.limit = Math.max(1800, 4000 - 110 * (ST.verse - 1));   // 점점 짧아진다!
   ST.deadline = performance.now() + ST.limit;
@@ -60,7 +60,7 @@ function nextVerse(){
   ST.timers = ups.map((i,k) => setTimeout(() => {
     if(!ST || ST.over) return;
     ST.seats[i].el.classList.add("stand");
-    bubbleSay(ST.seats[i], "🙋", 800);
+    bubbleSay(ST.seats[i], "왔어!", 800);
     click('thumb');
   }, 350 + Math.random()*ST.limit*0.45 + k*180));
   /* 마감 판정 */
@@ -70,7 +70,7 @@ function judgeShoot(){
   if(!ST || ST.over) return;
   const total = ST.npcStand.length + (ST.meStand ? 1 : 0);
   if(total === ST.need){
-    $("msg-st").textContent = `딱 ${ST.need}명! 세이프~ 🎉`;
+    $("msg-st").textContent = `딱 ${ST.need}명! 세이프~`;
     click('word');
     ST.deadline = 0;
     ST.timer = setTimeout(nextVerse, 900);
@@ -85,7 +85,7 @@ $("st-stand").addEventListener("pointerdown", e => {
   if(!ST || ST.over || ST.meStand || !ST.deadline) return;
   ST.meStand = true;
   ST.seats[0].el.classList.add("stand");
-  bubbleSay(ST.seats[0], "🙋 왔어요!", 800);
+  bubbleSay(ST.seats[0], "왔어요!", 800);
   click('clap');
 });
 function loopShoot(now){
