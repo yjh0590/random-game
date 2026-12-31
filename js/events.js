@@ -15,10 +15,10 @@ const RULES = [
 let RULE = RULES[RULES.length - 1], shieldUsed = false;
 const rule = id => RULE.id === id;
 const npcDrunk = { funny: 0, scary: 0, sad: 0 };
-const speedK = () => rule("speed") ? 0.8 : 1;   // 대기 시간에 곱한다 (작을수록 빠름)
+const speedK = () => Balance.delay(rule("speed") ? 0.8 : 1);   // 대기 시간에 곱한다 (작을수록 빠름)
 function maxDrinks(){ return rule("weak") ? 2 : rule("strong") ? 6 : 4; }
 function pickRule(){
-  RULE = rndOf(RULES); shieldUsed = false;
+  RULE = Balance.id==="base" ? rndOf(RULES) : RULES.find(r=>r.id==="normal"); shieldUsed = false;
   for(const k in npcDrunk) npcDrunk[k] = 0;
   document.body.classList.toggle("fog", rule("fog"));
 }

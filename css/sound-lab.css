@@ -1,0 +1,66 @@
+#sound-screen{background:radial-gradient(ellipse at 50% 15%,#585081,transparent 75%),radial-gradient(circle,#fff8 1px,transparent 1.6px) 0 0/131px 143px,radial-gradient(circle,#ffcf6966 1px,transparent 2px) 0 0/97px 87px,#201e42;padding:12px 8px 20px;justify-content:safe center}
+#mixer,#soundsDialog{font:16px Milk,'Malgun Gothic',sans-serif;color:#35233c;background:#fff9eb;border:4px solid #291935;box-shadow:0 6px #190f2e;border-radius:26px;width:min(810px,100%);flex:none;overflow:hidden}
+#mixer header,#mixer .compare,#mixer #hitLine,#soundsDialog div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#mixer header{padding:9px 4%}
+#mixer h1,#soundsDialog h2{font:29px Hopang,Milk,sans-serif}
+#mixer button,#soundsDialog button,#entry #tune{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font:16px Milk,sans-serif;color:inherit;border:none;background:none;box-shadow:none;padding:3px 10px;border-radius:14px;touch-action:manipulation}
+#mixer button:focus-visible,#soundsDialog button:focus-visible{outline:3px solid #337dff;outline-offset:1px}
+#mixer button:active{transform:translateY(2px)}
+#mixer button[hidden]{display:none}
+#mixer header button{width:92px;background:#f4ebdb}
+#players{position:relative;display:flex;align-items:end;justify-content:center;background:#fbb url(cabin.svg) center/100% 100%;height:clamp(214px,34dvh,310px);border-block:3px solid #35233c;isolation:isolate;overflow:hidden;container-type:size}
+#players:before{content:'';position:absolute;inset:72% -12% -80%;border:4px solid #35233c;border-radius:50%;box-shadow:inset 0 7px #ffe4a9,inset 0 11px #df8154;background:repeating-linear-gradient(#ffc482 0 30px,#eaa06b 31px 33px);z-index:-1}
+#mixer .sampler{width:31%;height:100%;flex-direction:column;justify-content:flex-end;padding:0 0 3cqh;gap:0}
+#players .sampler:nth-child(2){padding-bottom:7cqh}
+.sampler .mascot{width:min(29cqw,54cqh);overflow:visible}
+.sampler b,.sampler span{font:18px Hopang,Milk,sans-serif;background:#fff9e8;border:2px solid var(--ink);border-radius:15px;padding:3px 14px;box-shadow:0 2px var(--ink)}
+.sampler span{margin-bottom:12px;background:#ffdf76;position:relative}
+.sampler span:after{content:'';position:absolute;width:9px;height:9px;bottom:-6px;left:42%;rotate:45deg;border:solid #38213c;border-width:0 2px 2px 0;background:inherit}
+.sampler:nth-child(2) span{background:#ffb6a7}.sampler:last-child span{background:#bde8ff}
+.sampler.thump .mascot{animation:pop5 .23s ease-out}.sampler.thump b{background:#ffdc69}
+@keyframes pop5{40%{translate:0 -9px;rotate:-5deg}}
+#mixer article{padding:15px 5% 7px}
+#ab,#demos,#pads{display:flex;gap:6px}
+#ab{background:#ede4d8;border-radius:14px;padding:3px}
+#mixer #ab button[aria-pressed=true]{color:white;background:#392743;border-radius:12px}
+#mixer #demos button{background:white;border:2px solid #c9b7a7;font-size:15px}
+#pads{margin-top:14px;gap:12px}
+#mixer #pads button{flex:1;flex-direction:column;border:2px solid #4b354b;box-shadow:0 3px #39253c;height:77px;background:#fffdfa;font-size:16px}
+#mixer #pads b{font:22px Hopang,Milk,sans-serif}
+#mixer #pads .on,#mixer #pads .thump{background:#ffdf76;transform:translateY(2px);box-shadow:none}
+#mixer #pads .got{background:#a9eacc}#mixer #pads .miss{background:#ffbdbd}
+#mixer #pads .on{outline:3px solid #ea7543;outline-offset:1px}
+#readout{margin:16px 0 11px;min-height:23px}
+#mixer #strikePad,#soundsDialog #mixDone{min-height:61px;flex:1;background:#f34858;border:3px solid #35233c;box-shadow:0 4px #35233c,inset 0 4px #ffffff50;color:white;font:25px Hopang,Milk,sans-serif;border-radius:18px}
+#strikePad kbd{font:14px Milk,sans-serif;padding:3px 8px;border:1px solid;border-radius:7px;margin-left:6px}
+#mixer #takeSeat,#entry #tune{margin:6px auto 0;text-decoration:underline}
+#mixer #strikePad.thump,#booth #tap-btn.thump{box-shadow:none;transform:translateY(3px);background:#ce324a}
+#offsetLabel{font:14px Milk,sans-serif;color:#086750}
+#soundsDialog{margin:auto;padding:24px;width:min(420px,94%);text-align:center}
+#soundsDialog::backdrop{background:#211732a8}
+#soundsDialog label{display:grid;grid-template-columns:1.1fr 1.4fr 44px;align-items:center;gap:9px;margin:14px 0;font-size:14px;text-align:left}
+#soundsDialog input{min-width:0;width:100%;height:38px;accent-color:#d62f53}
+#soundsDialog #mixDone{min-height:46px;font-size:20px}
+@media(max-width:600px){
+ #mixer{border-radius:20px;border-width:3px}
+ #mixer h1{font-size:21px}
+ #mixer header{padding:7px 3%;gap:3px}
+ #mixer header button{width:66px;padding:2px;font-size:14px}
+ #mixer header svg{width:16px}
+ #mixer article{padding:11px 3% 4px}
+ #players{height:clamp(201px,58vw,254px)}
+ .sampler b,.sampler span{font-size:15px;padding:2px 9px}
+ #mixer .compare{flex-direction:column;gap:7px}
+ #ab,#demos{width:100%}#mixer .compare button{flex:1;font-size:14px}
+ #mixer #demos button{font-size:14px;padding:0 4px}
+ #pads{gap:6px;margin-top:10px}
+ #mixer #pads button{padding:0;height:65px;min-width:0}
+ #mixer #pads b{font-size:clamp(14px,4vw,19px)}
+ #readout{font-size:13px;margin:13px 0 6px}
+ #mixer #strikePad{min-height:54px;font-size:22px}
+ #strikePad kbd{display:none}
+ #offsetLabel{display:none}
+ #entry{padding-bottom:6px}
+}
+@media(max-height:690px){#players{height:177px}.sampler .mascot{width:min(29cqw,46cqh)}.sampler span{margin-bottom:7px}#mixer #pads button{height:54px}#mixer article{padding-top:7px}#mixer #strikePad{min-height:46px}#mixer #takeSeat{min-height:38px}#mixer #ab button{min-height:36px}}
+@media(prefers-reduced-motion:reduce){#mixer *{animation:none!important;transition:none!important}}

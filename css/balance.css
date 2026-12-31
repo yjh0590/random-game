@@ -1,0 +1,61 @@
+#rule-note{padding:10px 12px;background:#fff0c7;border-radius:13px;margin:2px 0 12px;color:#56353b;font:15px/1.45 Milk,sans-serif;word-break:keep-all;text-align:left}
+#rule-note b{display:block;font:18px Hopang,sans-serif;margin-bottom:4px}
+#rule-card #rule-title{font-family:Hopang,Milk,sans-serif}
+#rule-card #rule-body{overscroll-behavior:contain}
+#rule-card #rule-list{font-family:Milk,sans-serif}
+#rule-card #rule-actions button{white-space:nowrap}
+body,body button,body input{font-family:Milk,'Malgun Gothic',sans-serif}
+body .screen:not(#rhythm-screen):has(.seat-table){font:16px Milk,sans-serif;background:radial-gradient(ellipse at 50% 15%,#fcf1d6,#ffe3c1);justify-content:safe center}
+body .screen:not(#rhythm-screen) .seat-table{background:#ffcf8e url(cabin.svg) center/100% 100% no-repeat}
+body .screen:not(#rhythm-screen) .seat-table:before{background:url(supper.svg) center bottom/100% auto no-repeat;height:27%}
+body .screen:not(#rhythm-screen) :is(.seat .pname,.seat .bubble,.game-heading,.big-center,button),#gx-title,#menu-screen button,#menu-screen h1,#count-display{font-family:Hopang,Milk,sans-serif}
+body .screen:not(#rhythm-screen) .seat .pname{padding:2px 9px}
+#controls31{display:flex;gap:7px;flex-wrap:nowrap;max-width:100%}
+#controls31 button{padding:10px 12px;font-size:20px;white-space:nowrap}
+#rule-tip-title{font:18px Hopang,sans-serif}
+#beat-row .beat-dot{line-height:1}
+#generic-screen .hint{line-height:1.45;word-break:keep-all}
+#rank-screen,#menu-screen,#lesson-screen{font-family:Milk,sans-serif}
+#menu-screen #menu-pick,#menu-screen #menu-random{font-family:Hopang,sans-serif}
+#menu-screen .greeter{max-height:23dvh}
+#chat-input{font:16px Milk,sans-serif}
+#chat #chat-log{font:15px Milk,sans-serif}
+#gx-controls .big-tap{max-width:100%;overflow-wrap:anywhere}
+body #drunk-gauge{font-size:17px}
+@media(max-width:680px){
+ #controls31 button{font-size:16px;padding:9px 6px}
+ #controls31{gap:5px}
+ body #drunk-gauge{font-size:13px}
+ body .screen:not(#rhythm-screen):has(.seat-table){padding-inline:10px;gap:9px}
+ body .screen:not(#rhythm-screen) .seat-table{width:100%;margin-inline:0}
+ body .screen:not(#rhythm-screen) .seat-table .seat:not(.me) .pname{font-size:14px}
+ body .screen:not(#rhythm-screen) .seat-table .bubble{font-size:14px}
+ body .screen:not(#rhythm-screen) .msg{font-size:15px}
+ body .screen:not(#rhythm-screen) .btn-row{gap:6px}
+ body .screen:not(#rhythm-screen) .btn-row button{font-size:16px;padding:9px 10px}
+ #rule-card #rule-title{font-size:21px}
+ #rule-card #rule-list,#rule-note{font-size:14px}
+ #rule-actions button{font-size:17px;padding:10px}
+ #gx-title{font-size:21px}
+ #gx-center{font-size:19px}
+ #gx-controls .hint{font-size:14px}
+ #gx-controls{gap:6px}
+ #gx-controls button{font-size:18px;padding:8px 10px}
+ #gx-controls .big-tap{font-size:19px;min-height:49px}
+}
+@media(max-height:700px){body .screen:not(#rhythm-screen):has(.seat-table) .seat-table{height:min(36dvh,242px)}
+body.chat-on .screen:not(#rhythm-screen):has(.seat-table) .seat-table{height:30dvh}
+#count-display{font-size:46px}
+#game31-screen .game-heading{font-size:21px}
+}
+#menu-screen :is(button,.sub),#rank-screen :is(button,table){font-family:Milk,sans-serif}
+#menu-screen h1,#rank-screen h1{font-family:Hopang,sans-serif}
+#rule-body #rule-note{line-height:1.45}
+#controls31 button:disabled{cursor:default}
+#generic-screen .timer-wrap{max-width:100%}
+#generic-screen #gx-center{word-break:keep-all;overflow-wrap:anywhere}
+#generic-screen #gx-controls{max-width:100%}
+body #gx-title{font-family:Hopang,sans-serif}
+body .screen:not(#rhythm-screen):has(.seat-table){background:radial-gradient(ellipse at 50% 15%,#fff8e7,#ffe4bf)}
+@media(min-width:800px){body .screen:not(#rhythm-screen) .seat-table{max-width:790px}}
+@media(max-width:390px){#rule-card #rule-actions button{font-size:15px}#gx-center .sub{font-size:15px}}

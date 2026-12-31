@@ -92,7 +92,7 @@ function gxInput(h, hint = ""){
 }
 const onGx = () => GX && !GX.over && !$("generic-screen").classList.contains("hidden");
 document.addEventListener("keydown", e => {
-  if(!onGx() || e.target.tagName === "INPUT") return;
+  if(!onGx() || e.target.tagName === "INPUT" || e.isComposing || e.defaultPrevented) return; if(e.repeat){if(["Enter","Space","ArrowUp","ArrowLeft","ArrowRight","ArrowDown"].includes(e.code))e.preventDefault();return}
   const h = GX.input;
   if(h && h.key){ if(h.key(e)) e.preventDefault(); return; }
   /* 숫자키 1~9 = n번째 버튼 */
@@ -140,26 +140,27 @@ function gxMash(label, onDone, idle = 420){
     b.textContent = `${label} ${"탁".repeat(n)}`;
     b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
     clearTimeout(t);
-    t = setTimeout(() => { if(GX === gx && !gx.over){ gxInput(null); onDone(n); } }, idle);
+    t = setTimeout(() => { if(GX === gx && !gx.over){ gxInput(null); onDone(n); } }, Math.max(0,Math.min(idle,gx.deadline-performance.now()-12)));
   };
   gxInput({ key: e => e.code === "Space" && !e.repeat ? (tap(), true) : false }, "빠르게 연타! (스페이스도 OK)");
   const b = gxBtn(label, () => {}, "big-tap");
-  b.addEventListener("pointerdown", e => { e.preventDefault(); tap(); });
+  b.addEventListener("pointerdown", e => { if(e.button!==0||!e.isPrimary)return;e.preventDefault(); tap(); });
 }
 /* 꾹 누르기: 누르고 있는 동안 게이지가 차고(full ms에 100%), 떼면 onRelease(lv). 1을 넘기면 과했다.
    target(0~1)에 눈금을 그려 준다 */
 function gxHold(label, target, onRelease, full = 1400){
+  const owner=GX; full*=Balance.current().duration;
   let t0 = 0, raf = 0;
   const lvNow = () => (performance.now() - t0) / full;
-  const step = () => { b.style.setProperty("--lv", Math.min(1.15, lvNow())); raf = requestAnimationFrame(step); };
+  const step = () => { if(!b.isConnected||GX!==owner||owner.over)return; b.style.setProperty("--lv", Math.min(1.15, lvNow())); raf = requestAnimationFrame(step); };
   const start = () => { if(t0) return; t0 = performance.now(); step(); };
-  const end = () => { if(!t0) return; const lv = lvNow(); t0 = 0; cancelAnimationFrame(raf); gxInput(null); onRelease(lv); };
+  const end = () => { if(!t0||!b.isConnected||GX!==owner||owner.over)return; const lv = lvNow(); t0 = 0; cancelAnimationFrame(raf); gxInput(null); onRelease(lv); };
   gxInput({ key: e => e.code === "Space" ? (start(), true) : false, keyup: e => e.code === "Space" ? (end(), true) : false },
     "꾹 눌렀다가 노란 눈금을 넘기면 떼! 끝까지 가면 목이 쉰다 (스페이스도 OK)");
   const b = gxBtn(label, () => {}, "big-tap hold");
   b.style.setProperty("--tg", target);
-  b.addEventListener("pointerdown", e => { e.preventDefault(); start(); });
-  b.addEventListener("pointerup", end); b.addEventListener("pointerleave", end);
+  b.addEventListener("pointerdown", e => { if(e.button!==0||!e.isPrimary)return; e.preventDefault(); b.setPointerCapture(e.pointerId);start(); });
+  b.addEventListener("pointerup", end); b.addEventListener("pointercancel",()=>{cancelAnimationFrame(raf);t0=0;b.style.setProperty("--lv",0)});
 }
 function gxFail(why, recVal){
   if(!GX || GX.over) return;

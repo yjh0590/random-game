@@ -77,7 +77,7 @@ function nextSubway(){
   SB.seats.forEach((p,i) => p.el.classList.toggle("turn", i === SB.turn));
   const p = SB.seats[SB.turn];
   if(p.isHuman){
-    SB.limit = Math.max(2500, 6000 - 150 * (SB.turnCount - 1));
+    SB.limit = Balance.delay(Math.max(2500, 6000 - 150 * (SB.turnCount - 1)));
     SB.deadline = performance.now() + SB.limit;
     $("msg-sub").textContent = "네 차례! 역 이름을 외쳐!";
     $("sub-input").disabled = false; $("sub-say").disabled = false;

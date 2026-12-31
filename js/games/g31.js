@@ -30,7 +30,7 @@ addScreen(/*html*/ `
 `);
 
 /* ================= 베스킨라빈스 31 ================= */
-let seats31 = [], cur31 = 0, turn31 = 0, over31 = false, wins31 = 0, timer31 = 0;
+let seats31 = [], cur31 = 0, turn31 = 0, over31 = false, wins31 = 0, timer31 = 0; const winsByMode={};
 /* 메뉴로 나가거나 재시작할 때 예약된 NPC 차례를 취소 (안 하면 다음 판에 NPC가 끼어듦) */
 function stop31(){ clearTimeout(timer31); over31 = true; }
 function start31(){
@@ -56,7 +56,7 @@ function loop31(){
   } else {
     ctrl31(false);
     $("msg31").textContent = `${seats31[turn31].name} 생각 중...`;
-    timer31 = setTimeout(() => { if(!over31 && seats31.length) npc31(); }, 900 + Math.random()*700);
+    timer31 = setTimeout(() => { if(!over31 && seats31.length) npc31(); }, Balance.delay(900 + Math.random()*700));
   }
 }
 function ctrl31(on){
@@ -69,7 +69,7 @@ function ctrl31(on){
 document.querySelectorAll("#controls31 button").forEach(b => {
   b.addEventListener("click", () => {
     if(over31 || !seats31[turn31].isHuman) return;
-    say31(+b.dataset.n);
+    ctrl31(false);say31(+b.dataset.n);
   });
 });
 function npc31(){
@@ -98,7 +98,7 @@ function say31(n){
 function lose31(p){
   over31 = true; ctrl31(false); click('fail');
   shakeSeat(p);
-  if(!p.isHuman){ wins31++; saveRec("g31", wins31, gamesByKey.g31.recLabel); }
+  if(!p.isHuman){ wins31=(winsByMode[Balance.id]||0)+1;winsByMode[Balance.id]=wins31; saveRec("g31", wins31, gamesByKey.g31.recLabel); }
   $("msg31").innerHTML = p.isHuman
     ? `앗, <b class="drink">${p.name}</b> 당첨! 마셔~ 마셔~`
     : `<b class="drink">${p.name}</b> 당첨! 원샷~ <span class="record-line">이번 세션 ${wins31}승!</span>`;

@@ -7,11 +7,24 @@
 <meta name="description" content="MT 가기 전, 곰디와 딸기 게임을 한 박자씩 연습해 보세요. 실전에서는 술게임 29종을 즐길 수 있어요.">
 <link rel="icon" href="css/gomdi.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="css/gomdi-touch.png">
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/learn.css?v=gomdi">
 <link rel="stylesheet" href="css/live.css">
-</head>
+<style>@font-face{font-display:swap;font-family:Hopang;src:local("SDSamliphopangcheBasic"),local("Sandoll Samliphopangche Basic")}
+@font-face{font-display:swap;font-family:Pop;src:local("ONEMobilePOPOTFRegular"),local("ONE Mobile POP OTF")}
+@font-face{font-display:swap;font-family:Milk;src:local("Binggrae-Bold"),local("빙그레체 Bold")}
+</style><style>
+#home-screen,#home-screen *,#home-screen *::before,#home-screen *::after,#home-screen::before,#home-screen::after{animation:none!important;transition:none!important}
+#home-screen,#home-screen button,#home-screen h1,#home-screen strong{font-family:Hopang,Milk,sans-serif}
+#home-screen p{font-family:Milk,sans-serif}
+#home-screen #extras{display:flex;justify-content:center;gap:16px}
+#home-screen #extras button{font:15px Milk,sans-serif;color:#583f35;background:#fff6df;border:1px solid #b98759;padding:8px 12px;border-radius:20px}
+#home-screen button:active{transform:translateY(2px)}
+</style><script>document.addEventListener('click',function(e){
+ const btn=e.target.closest('#home-screen button');
+ if(btn&&!window.homeReady){window.pendingHome=btn.id;e.stopImmediatePropagation()}
+},true)</script></head>
 <body>
 <main id="home-screen" class="screen learn">
   <div class="sheet">
@@ -24,7 +37,112 @@
       <p>술게임, 한 박자씩 같이 해볼까?</p>
       <div class="band">
 
-        <div id="teachers" aria-hidden="true"></div>
+        <div id="teachers" aria-hidden="true"><div class="doodle face-funny pose-thumbL"><svg class="mascot" aria-hidden="true" viewBox="-10 -7 160 167" stroke="#332339" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(4 70 133)"><path d="M33 146Q26 99 70 99Q114 99 107 146Q70 159 33 146Z" fill="#ff7798" stroke-width="4"/><path d="M55 110Q70 137 85 110" fill="#fff9e9" stroke-width="3"/><ellipse cx="70" cy="135" rx="5" ry="5" fill="#fff9e9" stroke-width="0"/><g class="nod"><path d="M40 45C14 4 43 -19 56 9Q62 22 61 42Z" fill="#fff8ed" stroke-width="4"/><path d="M46 32L41 13" fill="#ff99ad" stroke-width="0"/><ellipse cx="46" cy="20" rx="5" ry="14" fill="#ffb1be" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><path d="M40 45C14 4 43 -19 56 9Q62 22 61 42Z" fill="#fff8ed" stroke-width="4"/><path d="M46 32L41 13" fill="#ff99ad" stroke-width="0"/><ellipse cx="46" cy="20" rx="5" ry="14" fill="#ffb1be" stroke-width="0"/></g><path d="M19 67C19 38 41 25 70 25S121 38 121 67C134 112 94 114 70 114S6 112 19 67Z" fill="#fff8ed" stroke-width="4"/><path d="M82 30Q96 7 101 24Q119 17 114 33Q122 49 102 45Q86 55 82 38Z" fill="#ff7386" stroke-width="3"/><ellipse cx="99" cy="34" rx="6" ry="6" fill="#ffdb62" stroke-width="3"/>
+      <g transform="translate(4 0)"><g class="gaze">
+        <ellipse cx="39" cy="84" rx="9" ry="5" fill="#ff918c" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><ellipse cx="39" cy="84" rx="9" ry="5" fill="#ff918c" stroke-width="0"/></g>
+        <g class="resting"><g class="eyes"><path d="M38 71Q45 58 52 71" fill="none" stroke-width="5"/><g transform="translate(140) scale(-1 1)"><path d="M38 71Q45 58 52 71" fill="none" stroke-width="5"/></g></g><g class="mouth"><path d="M58 79Q70 83 82 79Q81 97 70 97Q59 97 58 79Z" fill="#ee536a" stroke-width="3"/><ellipse cx="70" cy="91" rx="6" ry="3" fill="#ffabb6" stroke-width="0"/></g></g>
+        <g class="delighted"><path d="M38 70L51 65L40 59" fill="none" stroke-width="4"/><g transform="translate(140) scale(-1 1)"><path d="M38 70L51 65L40 59" fill="none" stroke-width="4"/></g><path d="M55 79Q70 84 85 79Q83 99 70 99T55 79Z" fill="#b73f57" stroke-width="3"/><ellipse cx="70" cy="93" rx="7" ry="3" fill="#ff9992" stroke-width="0"/></g><g class="startled"><ellipse cx="46" cy="68" rx="8" ry="10" fill="#fff9e9" stroke-width="3"/><ellipse cx="46" cy="69" rx="3" ry="5" fill="#332339" stroke-width="0"/><path d="M38 51L49 48" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><ellipse cx="46" cy="68" rx="8" ry="10" fill="#fff9e9" stroke-width="3"/><ellipse cx="46" cy="69" rx="3" ry="5" fill="#332339" stroke-width="0"/><path d="M38 51L49 48" fill="none" stroke-width="3"/></g><ellipse cx="70" cy="89" rx="7" ry="9" fill="#ab4050" stroke-width="3"/><path d="M101 47Q88 64 102 65Q114 63 101 47Z" fill="#7edef3" stroke-width="2"/></g>
+        <ellipse class="voice" cx="70" cy="87" rx="8" ry="7" fill="#db5364" stroke-width="3"/>
+      </g>
+      </g></g>
+      <g transform="translate(42 121)">
+    <g class="limb left">
+      <g class="sleeve"><path d="M0 0Q6 13 0 26" fill="none" stroke-width="22"/><path d="M0 0Q6 13 0 26" fill="none" stroke="#ff7798" stroke-width="14"/></g>
+      <g class="wrist">
+        <g class="paw">
+          <g class="mitten"><ellipse cx="0" cy="0" rx="13" ry="10" fill="#fff8ed" stroke-width="4"/></g>
+          <g class="thumb"><path d="M-9 10Q-16 5 -12 -9Q-10 -14 -3 -12Q-4 -30 4 -29Q10 -28 10 -9Q19 5 8 11Z" fill="#fff8ed" stroke-width="4"/>
+            <path d="M-12 -4H-5M-12 3H-6" fill="none" stroke-width="2.5"/></g>
+        </g>
+      </g>
+    </g>
+  </g><g transform="translate(98 121) scale(-1 1)">
+    <g class="limb right">
+      <g class="sleeve"><path d="M0 0Q6 13 0 26" fill="none" stroke-width="22"/><path d="M0 0Q6 13 0 26" fill="none" stroke="#ff7798" stroke-width="14"/></g>
+      <g class="wrist">
+        <g class="paw">
+          <g class="mitten"><ellipse cx="0" cy="0" rx="13" ry="10" fill="#fff8ed" stroke-width="4"/></g>
+          <g class="thumb"><path d="M-9 10Q-16 5 -12 -9Q-10 -14 -3 -12Q-4 -30 4 -29Q10 -28 10 -9Q19 5 8 11Z" fill="#fff8ed" stroke-width="4"/>
+            <path d="M-12 -4H-5M-12 3H-6" fill="none" stroke-width="2.5"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+      <g class="impact"><path d="M9 137L2 131M5 145H-3" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M9 137L2 131M5 145H-3" fill="none" stroke-width="3"/></g></g>
+      <g class="clap-lines"><path d="M51 106L44 98" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M51 106L44 98" fill="none" stroke-width="3"/></g></g>
+    </g>
+  </svg></div><div class="doodle face-scary pose-clap"><svg class="mascot" aria-hidden="true" viewBox="-10 -7 160 167" stroke="#332339" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(0 70 133)"><path d="M33 146Q26 99 70 99Q114 99 107 146Q70 159 33 146Z" fill="#ff5947" stroke-width="4"/><path d="M55 110Q70 137 85 110" fill="#fff9e9" stroke-width="3"/><ellipse cx="70" cy="135" rx="5" ry="5" fill="#fff9e9" stroke-width="0"/><g class="nod"><ellipse cx="32" cy="39" rx="19" ry="19" fill="#ffbb52" stroke-width="4"/><ellipse cx="32" cy="39" rx="10" ry="10" fill="#ca6b3d" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><ellipse cx="32" cy="39" rx="19" ry="19" fill="#ffbb52" stroke-width="4"/><ellipse cx="32" cy="39" rx="10" ry="10" fill="#ca6b3d" stroke-width="0"/></g><path d="M19 67C19 38 41 25 70 25S121 38 121 67C134 112 94 114 70 114S6 112 19 67Z" fill="#ffbb52" stroke-width="4"/><path d="M13 70C6 -5 134 -5 127 70" fill="none" stroke-width="11"/><path d="M13 70C6 -5 134 -5 127 70" fill="none" stroke="#ff604b" stroke-width="5"/><path d="M18 56Q3 55 3 75Q3 94 19 93Q28 93 26 77L26 67Q26 56 18 56Z" fill="#ff6754" stroke-width="4"/><path d="M12 65Q9 72 11 80" fill="#fff9e9" stroke-width="0"/><ellipse cx="12" cy="70" rx="2" ry="6" fill="#fff9e9" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><path d="M18 56Q3 55 3 75Q3 94 19 93Q28 93 26 77L26 67Q26 56 18 56Z" fill="#ff6754" stroke-width="4"/><path d="M12 65Q9 72 11 80" fill="#fff9e9" stroke-width="0"/><ellipse cx="12" cy="70" rx="2" ry="6" fill="#fff9e9" stroke-width="0"/></g>
+      <g transform="translate(0 0)"><g class="gaze">
+        <ellipse cx="39" cy="84" rx="9" ry="5" fill="#ff918c" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><ellipse cx="39" cy="84" rx="9" ry="5" fill="#ff918c" stroke-width="0"/></g>
+        <g class="resting"><g class="eyes"><ellipse cx="46" cy="71" rx="5" ry="7" fill="#332339" stroke-width="0"/><ellipse cx="47" cy="69" rx="1.5" ry="2" fill="#fff9e9" stroke-width="0"/><path d="M38 53L53 59" fill="none" stroke-width="4"/><g transform="translate(140) scale(-1 1)"><ellipse cx="46" cy="71" rx="5" ry="7" fill="#332339" stroke-width="0"/><ellipse cx="47" cy="69" rx="1.5" ry="2" fill="#fff9e9" stroke-width="0"/><path d="M38 53L53 59" fill="none" stroke-width="4"/></g></g><g class="mouth"><ellipse cx="70" cy="85" rx="21" ry="16" fill="#fff1c9" stroke-width="0"/><ellipse cx="70" cy="79" rx="7" ry="5" fill="#332339" stroke-width="0"/><path d="M70 80V86Q76 94 83 85M70 86Q64 94 57 85" fill="none" stroke-width="3"/></g></g>
+        <g class="delighted"><path d="M38 70L51 65L40 59" fill="none" stroke-width="4"/><g transform="translate(140) scale(-1 1)"><path d="M38 70L51 65L40 59" fill="none" stroke-width="4"/></g><path d="M55 79Q70 84 85 79Q83 99 70 99T55 79Z" fill="#b73f57" stroke-width="3"/><ellipse cx="70" cy="93" rx="7" ry="3" fill="#ff9992" stroke-width="0"/></g><g class="startled"><ellipse cx="46" cy="68" rx="8" ry="10" fill="#fff9e9" stroke-width="3"/><ellipse cx="46" cy="69" rx="3" ry="5" fill="#332339" stroke-width="0"/><path d="M38 51L49 48" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><ellipse cx="46" cy="68" rx="8" ry="10" fill="#fff9e9" stroke-width="3"/><ellipse cx="46" cy="69" rx="3" ry="5" fill="#332339" stroke-width="0"/><path d="M38 51L49 48" fill="none" stroke-width="3"/></g><ellipse cx="70" cy="89" rx="7" ry="9" fill="#ab4050" stroke-width="3"/><path d="M101 47Q88 64 102 65Q114 63 101 47Z" fill="#7edef3" stroke-width="2"/></g>
+        <ellipse class="voice" cx="70" cy="87" rx="8" ry="7" fill="#db5364" stroke-width="3"/>
+      </g>
+      </g></g>
+      <g transform="translate(42 121)">
+    <g class="limb left">
+      <g class="sleeve"><path d="M0 0Q6 13 0 26" fill="none" stroke-width="22"/><path d="M0 0Q6 13 0 26" fill="none" stroke="#ff5947" stroke-width="14"/></g>
+      <g class="wrist">
+        <g class="paw">
+          <g class="mitten"><ellipse cx="0" cy="0" rx="13" ry="10" fill="#ffbb52" stroke-width="4"/></g>
+          <g class="thumb"><path d="M-9 10Q-16 5 -12 -9Q-10 -14 -3 -12Q-4 -30 4 -29Q10 -28 10 -9Q19 5 8 11Z" fill="#ffbb52" stroke-width="4"/>
+            <path d="M-12 -4H-5M-12 3H-6" fill="none" stroke-width="2.5"/></g>
+        </g>
+      </g>
+    </g>
+  </g><g transform="translate(98 121) scale(-1 1)">
+    <g class="limb right">
+      <g class="sleeve"><path d="M0 0Q6 13 0 26" fill="none" stroke-width="22"/><path d="M0 0Q6 13 0 26" fill="none" stroke="#ff5947" stroke-width="14"/></g>
+      <g class="wrist">
+        <g class="paw">
+          <g class="mitten"><ellipse cx="0" cy="0" rx="13" ry="10" fill="#ffbb52" stroke-width="4"/></g>
+          <g class="thumb"><path d="M-9 10Q-16 5 -12 -9Q-10 -14 -3 -12Q-4 -30 4 -29Q10 -28 10 -9Q19 5 8 11Z" fill="#ffbb52" stroke-width="4"/>
+            <path d="M-12 -4H-5M-12 3H-6" fill="none" stroke-width="2.5"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+      <g class="impact"><path d="M9 137L2 131M5 145H-3" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M9 137L2 131M5 145H-3" fill="none" stroke-width="3"/></g></g>
+      <g class="clap-lines"><path d="M51 106L44 98" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M51 106L44 98" fill="none" stroke-width="3"/></g></g>
+    </g>
+  </svg></div><div class="doodle face-sad pose-thumbR"><svg class="mascot" aria-hidden="true" viewBox="-10 -7 160 167" stroke="#332339" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="rotate(-4 70 133)"><path d="M33 146Q26 99 70 99Q114 99 107 146Q70 159 33 146Z" fill="#70d8c0" stroke-width="4"/><path d="M55 110Q70 137 85 110" fill="#fff9e9" stroke-width="3"/><ellipse cx="70" cy="135" rx="5" ry="5" fill="#fff9e9" stroke-width="0"/><g class="nod"><path d="M23 62Q15 8 26 12L58 33Z" fill="#acbefb" stroke-width="4"/><path d="M28 44L27 23L45 35Z" fill="#ffabb5" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><path d="M23 62Q15 8 26 12L58 33Z" fill="#acbefb" stroke-width="4"/><path d="M28 44L27 23L45 35Z" fill="#ffabb5" stroke-width="0"/></g><path d="M19 67C19 38 41 25 70 25S121 38 121 67C134 112 94 114 70 114S6 112 19 67Z" fill="#acbefb" stroke-width="4"/><path d="M21 81L6 78M23 89L10 94" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M21 81L6 78M23 89L10 94" fill="none" stroke-width="3"/></g><path d="M56 29L60 38M70 28V40M84 29L80 38" fill="none" stroke-width="3"/>
+      <g transform="translate(-4 0)"><g class="gaze">
+        <ellipse cx="39" cy="84" rx="9" ry="5" fill="#ff918c" stroke-width="0"/><g transform="translate(140) scale(-1 1)"><ellipse cx="39" cy="84" rx="9" ry="5" fill="#ff918c" stroke-width="0"/></g>
+        <g class="resting"><g class="eyes"><ellipse cx="46" cy="71" rx="5" ry="7" fill="#332339" stroke-width="0"/><ellipse cx="47" cy="69" rx="1.5" ry="2" fill="#fff9e9" stroke-width="0"/><path d="M37 56Q45 56 49 51" fill="none" stroke-width="4"/><g transform="translate(140) scale(-1 1)"><ellipse cx="46" cy="71" rx="5" ry="7" fill="#332339" stroke-width="0"/><ellipse cx="47" cy="69" rx="1.5" ry="2" fill="#fff9e9" stroke-width="0"/><path d="M37 56Q45 56 49 51" fill="none" stroke-width="4"/></g></g><g class="mouth"><path d="M60 86Q66 89 70 82Q75 89 80 86M66 79L74 79L70 83Z" fill="#332339" stroke-width="3"/><path d="M96 78Q86 93 97 93Q107 93 96 78Z" fill="#60dcff" stroke-width="2.5"/></g></g>
+        <g class="delighted"><path d="M38 70L51 65L40 59" fill="none" stroke-width="4"/><g transform="translate(140) scale(-1 1)"><path d="M38 70L51 65L40 59" fill="none" stroke-width="4"/></g><path d="M55 79Q70 84 85 79Q83 99 70 99T55 79Z" fill="#b73f57" stroke-width="3"/><ellipse cx="70" cy="93" rx="7" ry="3" fill="#ff9992" stroke-width="0"/></g><g class="startled"><ellipse cx="46" cy="68" rx="8" ry="10" fill="#fff9e9" stroke-width="3"/><ellipse cx="46" cy="69" rx="3" ry="5" fill="#332339" stroke-width="0"/><path d="M38 51L49 48" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><ellipse cx="46" cy="68" rx="8" ry="10" fill="#fff9e9" stroke-width="3"/><ellipse cx="46" cy="69" rx="3" ry="5" fill="#332339" stroke-width="0"/><path d="M38 51L49 48" fill="none" stroke-width="3"/></g><ellipse cx="70" cy="89" rx="7" ry="9" fill="#ab4050" stroke-width="3"/><path d="M101 47Q88 64 102 65Q114 63 101 47Z" fill="#7edef3" stroke-width="2"/></g>
+        <ellipse class="voice" cx="70" cy="87" rx="8" ry="7" fill="#db5364" stroke-width="3"/>
+      </g>
+      </g></g>
+      <g transform="translate(42 121)">
+    <g class="limb left">
+      <g class="sleeve"><path d="M0 0Q6 13 0 26" fill="none" stroke-width="22"/><path d="M0 0Q6 13 0 26" fill="none" stroke="#70d8c0" stroke-width="14"/></g>
+      <g class="wrist">
+        <g class="paw">
+          <g class="mitten"><ellipse cx="0" cy="0" rx="13" ry="10" fill="#acbefb" stroke-width="4"/></g>
+          <g class="thumb"><path d="M-9 10Q-16 5 -12 -9Q-10 -14 -3 -12Q-4 -30 4 -29Q10 -28 10 -9Q19 5 8 11Z" fill="#acbefb" stroke-width="4"/>
+            <path d="M-12 -4H-5M-12 3H-6" fill="none" stroke-width="2.5"/></g>
+        </g>
+      </g>
+    </g>
+  </g><g transform="translate(98 121) scale(-1 1)">
+    <g class="limb right">
+      <g class="sleeve"><path d="M0 0Q6 13 0 26" fill="none" stroke-width="22"/><path d="M0 0Q6 13 0 26" fill="none" stroke="#70d8c0" stroke-width="14"/></g>
+      <g class="wrist">
+        <g class="paw">
+          <g class="mitten"><ellipse cx="0" cy="0" rx="13" ry="10" fill="#acbefb" stroke-width="4"/></g>
+          <g class="thumb"><path d="M-9 10Q-16 5 -12 -9Q-10 -14 -3 -12Q-4 -30 4 -29Q10 -28 10 -9Q19 5 8 11Z" fill="#acbefb" stroke-width="4"/>
+            <path d="M-12 -4H-5M-12 3H-6" fill="none" stroke-width="2.5"/></g>
+        </g>
+      </g>
+    </g>
+  </g>
+      <g class="impact"><path d="M9 137L2 131M5 145H-3" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M9 137L2 131M5 145H-3" fill="none" stroke-width="3"/></g></g>
+      <g class="clap-lines"><path d="M51 106L44 98" fill="none" stroke-width="3"/><g transform="translate(140) scale(-1 1)"><path d="M51 106L44 98" fill="none" stroke-width="3"/></g></g>
+    </g>
+  </svg></div></div>
       </div>
       <button id="begin" class="primary">딸기 게임 배우기</button>
     </section>
@@ -32,7 +150,7 @@
       <button id="listen"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 27C5 0 43 0 42 27" fill="none" stroke-width="6"/><rect x="3" y="21" width="13" height="20" rx="6" fill="#b7a3ff"/><rect x="32" y="21" width="13" height="20" rx="6" fill="#b7a3ff"/><path d="M25 31V18L30 21" fill="none"/><ellipse cx="22" cy="32" rx="4" ry="3"/></svg>도입부 따라 부르기</button>
       <button id="library"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="4" width="17" height="17" rx="5" fill="#77ddbc"/><rect x="27" y="4" width="17" height="17" rx="5" fill="#ffda62"/><rect x="4" y="27" width="17" height="17" rx="5" fill="#ffa49c"/><rect x="27" y="27" width="17" height="17" rx="5" fill="#77ddbc"/></svg>게임 골라보기</button>
       <button id="party"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 19L19 14L27 37L11 42ZM45 19L29 14L21 37L37 42Z" fill="#ffc348"/><path d="M3 19Q0 11 8 12Q17 4 19 14ZM45 19Q48 11 40 12Q31 4 29 14Z" fill="#fff"/><path d="M24 3V8M15 3L18 6M33 3L30 6"/></svg>실전 술자리 입장</button>
-    </nav>
+    </nav><div id="extras"><button id="open-friends-screen">친구들 표정</button><button id="open-sound-screen">리듬 연습과 소리</button></div>
   </div>
 </main>
 <div id="start-screen" class="screen hidden">
@@ -85,7 +203,7 @@
     <h2 id="rule-title">게임 룰</h2>
     <div id="rule-intro"></div>
     <div id="rule-body">
-      <ul id="rule-list"></ul>
+      <div id="rule-note"></div><ul id="rule-list"></ul>
     </div>
     <div id="rule-actions"><button id="rule-learn">연습하기</button> <button id="rule-start" class="btn-green">실전 시작</button></div>
   </div>
@@ -111,43 +229,192 @@
 <!-- BGM 자리: <audio id="bgm" src="bgm.mp3" loop></audio> -->
 
 <!-- 공통 → 엔진 → 게임 순서로 불러온다. 게임 파일 순서 = 메뉴 순서 -->
-<script src="js/icons.js"></script>
-<script src="js/mascots.js"></script>
-<script src="js/core.js"></script>
-<script src="js/sound.js"></script>
-<script src="js/chat.js"></script>
-<script src="js/events.js"></script>
-<script src="js/engines/rhythm.js"></script>
-<script src="js/engines/generic.js"></script>
-<script src="js/games/g31.js"></script>
-<script src="js/games/ddalgi.js"></script>
-<script src="js/games/fruit.js"></script>
-<script src="js/games/reverse.js"></script>
-<script src="js/games/whale.js"></script>
-<script src="js/games/eomok.js"></script>
-<script src="js/games/gongsan.js"></script>
-<script src="js/games/hoppang.js"></script>
-<script src="js/games/shoot.js"></script>
-<script src="js/games/subway.js"></script>
-<script src="js/games/hunmin.js"></script>
-<script src="js/games/apart.js"></script>
-<script src="js/games/gongchil.js"></script>
-<script src="js/games/banny.js"></script>
-<script src="js/games/orange.js"></script>
-<script src="js/games/chulseok.js"></script>
-<script src="js/games/janchigi.js"></script>
-<script src="js/games/pado.js"></script>
-<script src="js/games/namu.js"></script>
-<script src="js/games/sam69.js"></script>
-<script src="js/games/mecanderv.js"></script>
-<script src="js/games/egamyeon.js"></script>
-<script src="js/games/hongsam.js"></script>
-<script src="js/games/doublemotion.js"></script>
-<script src="js/games/deathgame.js"></script>
-<script src="js/games/pado2.js"></script>
-<script src="js/games/record.js"></script>
-<script src="sounds/guide.js"></script>
-<script src="js/engines/lesson.js"></script>
-<script src="js/learn.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
+#explain-screen{background:radial-gradient(ellipse at 50% 15%,#585081,transparent 75%),radial-gradient(circle,#fff8 1px,transparent 1.6px) 0 0/131px 143px,radial-gradient(circle,#ffcf6966 1px,transparent 2px) 0 0/97px 87px,#201e42;padding:18px 10px 25px;display:flex;align-items:center;justify-content:safe center;animation:none;overflow:auto}
+#explain-screen:before,#explain-screen:after{display:none}
+#rule-modal{background:#1a1234ab}#rule-card{background:#fff9ea;font:16px Milk,sans-serif}#rule-card h2,#rule-actions button{font:24px Hopang,sans-serif}#rule-actions{gap:10px}#rule-actions button{font-size:20px;padding:10px 15px}#rule-card ul{font-size:15px}
+#demo{border:0;padding:0;margin:auto;width:100%;height:100dvh;max-width:100%;max-height:100dvh;background:#211d40}#demo iframe{display:block;border:0;width:100%;height:calc(100% - 54px)}#demo button{margin:6px 12px;font:16px Milk,sans-serif}
+</style>
+<dialog id="demo"><button id="leave">← 돌아가기</button><iframe title="딸기 게임 연습"></iframe></dialog>
+<template id="common"><style>
+*{box-sizing:border-box;margin:0}
+main{font:16px Milk,'Malgun Gothic',sans-serif;color:#35233c;letter-spacing:-.03em;width:min(880px,calc(100vw - 24px));border-radius:30px;border:4px solid #271c37;box-shadow:0 7px #150f28,0 20px 60px #110c2940;background:#fff9ea;overflow:hidden}
+button,input{font:inherit;letter-spacing:inherit;color:inherit;border:none;background:none;padding:0}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;touch-action:manipulation}
+button:hover{filter:brightness(.95)}button:active{translate:0 2px}button:focus-visible,input:focus-visible{outline:3px solid #4282fb;outline-offset:2px}
+h1,h2,.big,.name,.die{font:normal 24px/1.2 Hopang,Milk,sans-serif;letter-spacing:0}
+svg{width:28px;flex-shrink:0;stroke-linecap:round;stroke-linejoin:round}
+header,nav,footer,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:12px 4%}header strong{font:23px Hopang,Milk,sans-serif;display:flex;align-items:center;gap:8px}
+header strong img{width:36px}
+header button{font-size:16px}
+.raised{border:3px solid #35233c;box-shadow:0 4px #35233c,inset 0 4px #fff5;border-radius:18px;background:#fffefa}
+.raised:active{box-shadow:0 2px #35233c}
+.stage{height:clamp(350px,48svh,440px);isolation:isolate;background:linear-gradient(#343269,#6a5ca1 40%,#f6988b 82%);border-block:3px solid #35233c;position:relative;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#moon,#lights circle,#stars circle{transform-box:fill-box;transform-origin:center;transform:scaleX(var(--ratio,1))}
+#band{position:absolute;inset:0 0 5%;display:flex;justify-content:center;align-items:flex-end}
+.mascot{width:min(24%,22svh);overflow:visible;transform-origin:bottom;animation:bob 2s ease-in-out infinite alternate}
+.mascot:nth-child(2){width:min(28%,25svh);z-index:1;animation-delay:-1.2s}
+.mascot:first-child{rotate:-7deg}.mascot:last-child{rotate:7deg;animation-delay:-.6s}
+@keyframes bob{to{translate:0 -6px}}
+.voice,.impact,.thumb,.delighted,.startled,.mascot:not(:nth-child(2)) .clap-lines{display:none}
+.wrist{transform:translate(-9px,22px)}.sleeve path{d:path("M0 0Q-10 8 -9 22")}
+.mascot:nth-child(2) .wrist{transform:translate(19px,0) rotate(82deg)}.mascot:nth-child(2) .sleeve path{d:path("M0 0Q2 18 19 0")}
+.mascot:first-child .left .wrist,.mascot:last-child .right .wrist{transform:translate(-27px,-24px)}
+.mascot:first-child .left .sleeve path,.mascot:last-child .right .sleeve path{d:path("M0 0Q-21 5 -27 -24")}
+.mascot:first-child .left .thumb,.mascot:last-child .right .thumb{display:block}
+.mascot:first-child .left .mitten,.mascot:last-child .right .mitten{display:none}
+h1{position:absolute;top:11%;left:0;width:100%;font-size:clamp(54px,10svh,92px);rotate:-3deg;color:#fff6d6;-webkit-text-stroke:9px #35213f;paint-order:stroke fill;text-shadow:0 6px #37203e,0 10px #eb6464,0 13px #35213f}
+@media(min-width:601px) and (max-width:790px){h1{font-size:62px}}
+h1 em{font-style:normal;color:#ffdb58}
+nav{padding:24px 5% 14px;gap:18px}
+.big{flex:1;min-height:78px;font-size:27px;gap:13px;background:#ffda68}
+.big:first-child{background:#f84c5d;color:white;text-shadow:0 2px #a42040}
+.big svg{width:39px;stroke:#35233c}
+footer{padding:0 6% 14px;justify-content:space-around;color:#563d5e}
+footer button{flex:1}footer button+button{border-left:2px solid #e3d3be}
+#catalog{padding:0 3.3% 22px;display:flex;flex-direction:column;height:min(750px,calc(100svh - 50px))}
+#catalog header{padding:18px 0 12px;display:grid;grid-template-columns:1fr auto 1fr}
+#back{justify-self:start}.die{justify-self:end;background:#ffd762;padding:0 13px;font-size:18px;border-radius:14px;border-width:2px;box-shadow:0 3px #35233c}
+h2{font-size:32px}.tools{padding:9px 0 17px}
+.filters{display:flex;gap:6px}.filters button{font-size:15px;border-radius:14px;padding:0 13px}
+.filters [aria-pressed=true]{background:#392743;color:white}
+input{border:2px solid #cfc1b2;background:white;padding:0 15px;width:185px;height:44px;border-radius:15px;font-size:15px;min-width:0}
+#results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;overflow:auto;align-content:start;padding:6px 9px 10px 6px;margin:0 -6px;scrollbar-color:#c8b8a8 transparent;scrollbar-width:thin}
+.tile{min-height:95px;display:flex;align-items:center;gap:11px;justify-content:start;padding:12px;text-align:left;background:white;border:2px solid #48324a;border-radius:18px;box-shadow:0 3px #48324a}
+.tile:hover{background:#fff0c7}
+.tile svg{width:50px;background:var(--wash);border-radius:16px;padding:6px}
+.name{display:block;font-size:20px;word-break:keep-all;overflow-wrap:anywhere}
+.long{font-size:17px}.tag{display:block;margin-top:6px;color:#715d77;font-size:13px}
+.learn .tag{color:#087360}.empty{grid-column:1/-1;padding:30px 0}.empty button{margin:10px auto;text-decoration:underline}
+@media(max-width:820px){#results{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{flex-wrap:wrap;gap:8px}.filters{width:100%;justify-content:space-between}.filters button{padding:0 8px}input{width:100%;order:-1}.big{font-size:22px;gap:6px}.big svg{width:32px}}
+@media(max-width:600px){
+main{border-radius:23px;border-width:3px}header{padding:7px 4%}header strong{font-size:19px}header strong img{width:30px}header button,footer button{font-size:14px;gap:5px}
+.stage{height:clamp(242px,39svh,330px);container-type:size}#moon{translate:-32px 5px}h1{font-size:clamp(42px,13vw,min(64px,18cqh));top:21%;-webkit-text-stroke-width:6px;text-shadow:0 4px #37203e,0 7px #eb6464,0 9px #35213f}
+.mascot{width:min(30%,36cqh)}.mascot:nth-child(2){width:min(35%,41cqh)}nav{flex-direction:column;gap:14px;padding:18px 5% 12px}.big{width:100%;min-height:59px;gap:12px}footer{padding:0 2% 9px;gap:0}footer svg{width:22px}
+#catalog{height:calc(100svh - 47px);padding:0 12px 14px}#catalog header{padding:10px 0 5px;gap:4px}h2{font-size:23px}.die{font-size:15px;padding:0 7px;gap:3px}.die svg{width:21px}
+.filters{gap:0}.filters button{font-size:13px;padding:0 6px}.tools{padding-bottom:6px;gap:5px}
+#results{gap:11px;padding-right:6px}.tile{flex-direction:column;text-align:center;gap:5px;padding:8px 3px;min-height:112px;justify-content:center}
+.tile svg{width:44px;padding:5px}.name{font-size:17px}.long{font-size:14px}.tag{font-size:12px;margin-top:3px}}
+@media(max-width:370px){footer button,.filters button{font-size:12px}.filters button{padding:0 4px}h2{font-size:20px}.long{font-size:12px}.name:not(.long){font-size:15px}}
+@media(prefers-reduced-motion:reduce){.mascot{animation:none}}
+
+#catalog #difficulty{display:flex;align-items:center;background:#f4e9d7;padding:8px 12px;border-radius:17px;gap:14px}
+#difficulty div{display:flex;gap:5px;flex:none}
+#difficulty button{min-height:39px;padding:0 15px;font:19px Hopang,Milk,sans-serif;border-radius:12px;border:2px solid transparent}
+#difficulty [aria-pressed=true]{background:#ffda67;border:2px solid #39253c;box-shadow:0 2px #39253c}
+#mode-tip{font-size:14px;color:#624b56;word-break:keep-all}
+#catalog .tile .tag{color:#675066;font-size:13px}
+#catalog .tile .tag b{font-weight:400;color:#9c3645}
+#catalog .tile[data-tier=쉬움] .tag b{color:#096850}
+#catalog .tile[data-tier=보통] .tag b{color:#51429a}
+#catalog .tile .name{font-size:19px}
+#catalog .tile .long{font-size:16px}
+#catalog header{padding:11px 0 8px}
+#catalog .tools{padding:10px 0}
+#catalog .tile{padding:10px;gap:8px;min-height:90px}
+#catalog .tile svg{width:46px}
+#catalog .tile.learn .name:after{content:' ♪';color:#ae334e}
+#extras{display:flex;border-top:2px dashed #e5cfb5;margin:0 6%;padding:6px 0;justify-content:space-evenly}
+#extras button{font-size:15px;color:#644560}
+@media(max-width:820px){
+ #catalog #difficulty{flex-direction:column;gap:9px;padding:6px}
+ #mode-tip{font-size:13px}#difficulty div{width:100%}#difficulty button{flex:1}
+ #catalog .tools{gap:4px;padding:8px 0 3px}
+ #catalog .tile{padding:7px 3px;gap:5px;min-height:104px}
+ #catalog .tile .name{font-size:17px}#catalog .tile .long{font-size:14px}
+ #catalog .tile .tag{font-size:12px;word-break:keep-all}
+ #catalog .tile svg{width:40px}#catalog .tile.learn .name:after{display:none}
+}
+@media(max-width:360px){#mode-tip{font-size:11px}#catalog .tile .long{font-size:13px}#catalog .tile .tag{font-size:11px}}
+@media(max-height:690px){#catalog header{padding:2px 0}#catalog .tools{padding:4px 0}#catalog #difficulty{gap:5px}#catalog .tile{min-height:98px}#catalog #results{gap:9px}}
+</style></template>
+<template id="choose"><main id="catalog"><header><button id="back">← 홈</button><h2>게임 고르기</h2><button class="die raised" id="random"><svg viewBox="0 0 32 32" stroke="#35233c" stroke-width="2.5" fill="white"><g transform="rotate(-12 16 16)"><rect x="4" y="4" width="24" height="24" rx="5"/><path stroke-width="4.5" d="M10 10h.1M22 22h.1M16 16h.1M22 10h.1M10 22h.1"/></g></svg>랜덤</button></header>
+<div id="difficulty"><div role="group" aria-label="플레이 난이도"><button data-mode="easy">입문</button><button data-mode="base">기존</button><button data-mode="fast">도전</button></div><span id="mode-tip"></span></div><div class="tools"><div class="filters"></div><input id="search" type="search" aria-label="게임 이름과 조작법 검색" placeholder="게임 이름·조작법 검색"></div>
+<div id="results" aria-live="polite"></div></main></template>
+<link rel="stylesheet" href="css/party.css"><link rel="stylesheet" href="css/reactions.css"><link rel="stylesheet" href="css/sound-lab.css"><link rel="stylesheet" href="css/balance.css">
+<script defer src="js/levels.js"></script>
+<script defer src="js/icons.js"></script>
+<script defer src="js/mascots.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/sound.js"></script>
+<script defer src="js/chat.js"></script>
+<script defer src="js/events.js"></script>
+<script defer src="js/engines/rhythm.js"></script>
+<script defer src="js/engines/generic.js"></script>
+<script defer src="js/games/g31.js"></script>
+<script defer src="js/games/ddalgi.js"></script>
+<script defer src="js/games/fruit.js"></script>
+<script defer src="js/games/reverse.js"></script>
+<script defer src="js/games/whale.js"></script>
+<script defer src="js/games/eomok.js"></script>
+<script defer src="js/games/gongsan.js"></script>
+<script defer src="js/games/hoppang.js"></script>
+<script defer src="js/games/shoot.js"></script>
+<script defer src="js/games/subway.js"></script>
+<script defer src="js/games/hunmin.js"></script>
+<script defer src="js/games/apart.js"></script>
+<script defer src="js/games/gongchil.js"></script>
+<script defer src="js/games/banny.js"></script>
+<script defer src="js/games/orange.js"></script>
+<script defer src="js/games/chulseok.js"></script>
+<script defer src="js/games/janchigi.js"></script>
+<script defer src="js/games/pado.js"></script>
+<script defer src="js/games/namu.js"></script>
+<script defer src="js/games/sam69.js"></script>
+<script defer src="js/games/mecanderv.js"></script>
+<script defer src="js/games/egamyeon.js"></script>
+<script defer src="js/games/hongsam.js"></script>
+<script defer src="js/games/doublemotion.js"></script>
+<script defer src="js/games/deathgame.js"></script>
+<script defer src="js/games/pado2.js"></script>
+<script defer src="js/games/record.js"></script>
+<script defer src="js/engines/lesson.js"></script>
+<script defer src="js/learn.js"></script>
+<script defer src="js/catalog.js"></script>
+<script defer src="js/party.js"></script>
+<script defer src="js/reactions.js"></script>
+<script defer src="js/fx.js"></script>
+<script defer src="js/sound-lab.js"></script>
+<script defer src="js/setup.js"></script>
 </body>
 </html>

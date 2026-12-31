@@ -57,7 +57,7 @@ function nextGongsan(){
   const p = GS.seats[GS.holder];
   $("gs-targets").innerHTML = "";
   if(p.isHuman){
-    GS.limit = Math.max(6000, 10000 - 200 * (GS.round - 1));
+    GS.limit = Balance.delay(Math.max(6000, 10000 - 200 * (GS.round - 1)));
     GS.deadline = performance.now() + GS.limit;
     $("gs-center").innerHTML = `네가 <b>수령</b>이다! <b>채팅으로 명령</b>하라우!`;
     $("msg-gs").textContent = "친구 이름과 명령을 써 봐. 마시·원샷·잔이 들어가면 벌칙주야.";

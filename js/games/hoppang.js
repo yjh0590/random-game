@@ -74,7 +74,7 @@ function hpChainStep(){
     /* 내가 받았다 → 다음 글자를 눌러야 함 */
     HP.phase = "mySyl";
     HP.expectSyl = HP_SYL[HP.step + 1];
-    HP.limit = Math.max(900, 2400 - 55 * (HP.round * 3 + HP.step));
+    HP.limit = Balance.delay(Math.max(900, 2400 - 55 * (HP.round * 3 + HP.step)));
     HP.deadline = performance.now() + HP.limit;
     $("msg-hp").textContent = `받았다! 다음 글자를 눌러!`;
   } else if(isLast){
@@ -103,7 +103,7 @@ function hpReaction(target){
   const reactors = [1,2,3].filter(i => group.includes(i) !== (flub && i === odd));   // 틀린 친구는 반대로 행동
   reactors.forEach((i,k) => setTimeout(() => { if(HP && !HP.over) { bubbleSay(HP.seats[i], "으악!!", 900); hop(HP.seats[i]); } }, 250 + k*100));
   openCatch(HP.seats[odd], flub, catchStd("msg-hp", failHoppang));
-  HP.limit = Math.max(900, 2200 - 90 * HP.round);
+  HP.limit = Balance.delay(Math.max(900, 2200 - 90 * HP.round));
   HP.deadline = meIn ? performance.now() + HP.limit : 0;
   HP.trapUntil = meIn ? 0 : performance.now() + 1300;
   if(!meIn){

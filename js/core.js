@@ -82,7 +82,7 @@ let CATCH = null, caughtCount = 0;
 /* 실수 확률 = 성격 기본값 × mult × 친구 취기(마실수록 +40%) × 오늘의 룰(친구 만취면 2배) */
 function flubRoll(seatIdx, mult = 1){
   const l = SEAT_LOOK[seatIdx]; if(!l) return false;
-  return Math.random() < PERSONA[l.face].rate * mult * (1 + 0.4*npcDrunk[l.face]) * (rule("drunkNpc") ? 2 : 1);
+  return Math.random() < Balance.chance(PERSONA[l.face].rate,mult,npcDrunk[l.face],rule("drunkNpc"));
 }
 function openCatch(p, flub, h){ CATCH = { p, flub, h }; $("catch-btn").classList.remove("hidden"); }
 function cancelCatch(){ CATCH = null; $("catch-btn").classList.add("hidden"); }
@@ -127,7 +127,7 @@ function shakeSeat(p){
     if(sc){ sc.classList.remove("shaking"); void sc.offsetWidth; sc.classList.add("shaking"); }
   }
 }
-function reactAtTable(loser){
+function reactAtTable(loser){ window.friendResult?.(loser);
   for(const s of CUR_SEATS){
     if(s.isHuman) continue;
     clearTimeout(s._moodTimer);
@@ -213,7 +213,7 @@ function audio(){
   if(AC.state === "suspended") AC.resume();
   return AC;
 }
-function click(type){
+function click(type){ if(window.tableEffect && R && !$("rhythm-screen").classList.contains("hidden"))return tableEffect(type);
   try{
     const ctx = audio();
     const o = ctx.createOscillator(), g = ctx.createGain();
@@ -228,7 +228,7 @@ function click(type){
 }
 
 /* ---- 랭킹 (localStorage에 저장, 실패하면 메모리만) ---- */
-const REC_KEY = "random-game-rec";
+let REC_KEY = recordKey(Balance.id);
 const REC = (() => { try{ return JSON.parse(localStorage.getItem(REC_KEY)) || {}; }catch(e){ return {}; } })();   // { key: { val, label } }
 function saveRec(key, val, labelFn){
   if(!REC[key] || val > REC[key].val){
@@ -287,7 +287,7 @@ $("start-btn").addEventListener("click", enter);
 $("name-input").addEventListener("keydown", e => { if(e.key==="Enter") enter(); });
 function enter(){
   audio();
-  playerName = $("name-input").value.replace(/[<>&"']/g, "").trim() || "아무개";   // 이름은 여러 곳의 innerHTML에 들어가므로 HTML 특수문자 제거
+  playerName = $("name-input").value.replace(/[<>&"']/g, "").trim() || "게스트";   // 이름은 여러 곳의 innerHTML에 들어가므로 HTML 특수문자 제거
   showScreen("chant-screen");
   const crowd = $("chant-crowd"); crowd.innerHTML = "";
   ["funny", "scary", "sad"].forEach((face, i) => {
@@ -339,12 +339,12 @@ function registerGame(meta, engine){
 let pendingGame = null;
 function openRules(key){
   const g = gamesByKey[key];
-  pendingGame = key;
+  pendingGame = key; const [tier,control,hint]=Balance.info[key]; $("rule-note").innerHTML="<b>"+Balance.current().name+" 설정 · "+control+"</b>"+hint; $("rule-body").scrollTop=0;
   $("rule-learn").classList.toggle("hidden", !RGAMES[key]);
   $("rule-title").innerHTML = `${gameIcon(g.key)} ${g.nm}`;
   $("rule-intro").textContent = `"${g.intro}"`;
   $("rule-list").innerHTML = g.rules.map(l => `<li>${l}</li>`).join("");
-  $("rule-start").style.display = "inline-block";
+  $("rule-start").style.display = "inline-block"; $("rule-start").textContent=Balance.current().name+" 시작";
   $("rule-modal").classList.remove("hidden");
 }
 $("rule-x").addEventListener("click", () => { $("rule-modal").classList.add("hidden"); pendingGame = null; });

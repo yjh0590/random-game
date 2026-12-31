@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 140" fill="none">
+<g fill="#93483e" opacity=".3"><ellipse cx="151" cy="112" rx="117" ry="16"/><ellipse cx="671" cy="112" rx="116" ry="15"/></g>
+<g stroke="#43293b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(82 3)"><path d="M-10 0H10V28Q23 36 23 48V101Q0 110-23 101V48Q-23 36-10 28Z" fill="#43a879"/><rect x="-12" width="24" height="10" rx="2" fill="#248067"/><path d="M-23 56H23V88H-23Z" fill="#fffae7"/><path d="M-20 84L-4 64L2 74L9 70L20 84Z" fill="#79b5cb" stroke="none"/><path d="M-5 17V30L-14 44" stroke="#acf2ab"/></g>
+<path d="M121 81Q130 121 185 121T249 81" fill="#8cd3cd"/><ellipse cx="185" cy="81" rx="64" ry="21" fill="#fff8df"/>
+<path d="M137 81Q123 55 155 59Q156 34 181 47Q193 30 207 53Q238 47 233 77Q191 100 137 81Z" fill="#ffce59"/>
+<path d="M148 67L160 75M169 53L182 66M211 62L220 72M189 81L197 71" stroke="#de843e"/>
+<g id="cup"><path d="M20 77H57L53 110Q39 119 24 110Z" fill="#fff8dc"/><ellipse cx="38" cy="77" rx="19" ry="6" fill="#ffc281"/><path d="M26 99Q38 105 51 99" stroke="#ff7765"/></g>
+<use href="#cup" x="733" y="-2"/>
+<g transform="translate(724 32) rotate(8)"><rect x="-18" width="42" height="71" rx="7" fill="#fe7464"/><ellipse cx="3" cy="3" rx="21" ry="6" fill="#fff9dd"/><path d="M-9 49Q13 41 12 22L-8 29Z" fill="#ffdf78"/></g>
+<ellipse cx="620" cy="94" rx="79" ry="26" fill="#f5a793"/><ellipse cx="620" cy="86" rx="81" ry="28" fill="#fff5da"/>
+<ellipse cx="620" cy="85" rx="66" ry="18" fill="#fb6743"/>
+<g fill="#ffa54e"><rect x="567" y="80" width="41" height="14" rx="7" transform="rotate(-22 567 80)"/><rect x="597" y="59" width="42" height="14" rx="7" transform="rotate(17 597 59)"/><rect x="628" y="81" width="40" height="14" rx="7" transform="rotate(-26 628 81)"/><rect x="594" y="81" width="36" height="14" rx="7"/></g>
+<path d="M579 63L589 68M623 81L614 75M638 55L650 60" stroke="#499361" stroke-width="6"/>
+<path d="M655 79L696 16M666 84L712 26" stroke-width="5"/>
+</g></svg>

@@ -49,7 +49,7 @@ function nextVerse(){
   ST.seats.forEach(s => s.el.classList.remove("stand","turn"));
   $("st-center").innerHTML = `"<b>${ST_SONG[ST.need - 1]}</b>" (${ST.need}명 일어나야 해!)`;
   $("msg-st").textContent = "눈치를 봐라... 몇 명이 일어나나?";
-  ST.limit = Math.max(1800, 4000 - 110 * (ST.verse - 1));   // 점점 짧아진다!
+  ST.limit = Balance.delay(Math.max(1800, 4000 - 110 * (ST.verse - 1)));   // 점점 짧아진다!
   ST.deadline = performance.now() + ST.limit;
   /* NPC 기립 계획: (need-1)명 또는 need명이 일어남 → 내 판단이 승부처 */
   const w = (ST.need === 4) ? 3 : (Math.random() < 0.5 ? ST.need - 1 : Math.min(3, ST.need));
@@ -62,7 +62,7 @@ function nextVerse(){
     ST.seats[i].el.classList.add("stand");
     bubbleSay(ST.seats[i], "왔어!", 800);
     click('thumb');
-  }, 350 + Math.random()*ST.limit*0.45 + k*180));
+  }, Math.min(ST.limit-450,350 + Math.random()*ST.limit*0.45 + k*180)));
   /* 마감 판정 */
   ST.timer = setTimeout(judgeShoot, ST.limit);
 }
@@ -80,14 +80,14 @@ function judgeShoot(){
     failShoot(`${total}명뿐... 네가 일어났어야지!`);
   }
 }
-$("st-stand").addEventListener("pointerdown", e => {
-  e.preventDefault();
+function standNow(){
   if(!ST || ST.over || ST.meStand || !ST.deadline) return;
   ST.meStand = true;
   ST.seats[0].el.classList.add("stand");
   bubbleSay(ST.seats[0], "왔어요!", 800);
   click('clap');
-});
+}
+$("st-stand").addEventListener('pointerdown',e=>{if(e.button===0&&e.isPrimary){e.preventDefault();standNow()}});$("st-stand").addEventListener('click',e=>{if(!e.detail)standNow()});
 function loopShoot(now){
   if(!ST || ST.over) return;
   const bar = $("bar-st");

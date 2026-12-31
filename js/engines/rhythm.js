@@ -96,7 +96,7 @@ function fireBeat(gb, st){
   /* 인트로 */
   if(gb < R.introBeats){
     const local = gb % 8;
-    click(local % 4 === 0 ? 'knee' : local % 4 === 1 ? 'clap' : 'thumb');
+    click(local % 4 === 0 ? 'knee' : local % 4 === 1 ? 'clap' : local%4===3?'right':'thumb');
     poseAll(POSES[local % 4]);
     pulseDot(local);
     $("r-round").innerHTML = "다 같이~";
@@ -111,7 +111,7 @@ function fireBeat(gb, st){
     if(R.failed) return;
   }
   const local = gb - R.turnStartGb;
-  click(local % 4 === 0 ? 'knee' : local % 4 === 1 ? 'clap' : 'thumb');
+  click(local % 4 === 0 ? 'knee' : local % 4 === 1 ? 'clap' : local%4===3?'right':'thumb');
   poseAll(POSES[local % 4]);
   pulseDot(local);
   const evs = R.events.filter(e => e.beat === local);
@@ -122,7 +122,7 @@ function fireBeat(gb, st){
       if(ev.flub === "skip"){ bubbleSay(R.curTurn, "어…?", R.iv*0.9); continue; }   // 멍때려서 박자를 놓침
       const said = ev.flub === "extra" ? [...ev.words, ev.words[ev.words.length-1]] : ev.words;   // 한 번 더 외침
       bubbleSay(R.curTurn, said.join(""), R.iv*0.9);
-      said.forEach((_, i) => setTimeout(() => click('word'), i * R.iv*0.28));
+      const active=R, face=R.curTurn.face; said.forEach((_,i)=>setTimeout(()=>{if(R===active && !R.failed && R.events.includes(ev)) tableEffect(face)},i*R.iv*.28));
       markDot(ev.beat, "hit");
     }
     if(evs.length) hop(R.curTurn);
@@ -133,7 +133,7 @@ function setupTurn(turnIdx, st, gb){
   if(R.flub){ const p = R.flub; failRhythm(R.seats[0], `${p.name}가 틀렸는데 못 잡았다!`); return personaSay(p, "missed"); }
   R.turnIdx = turnIdx;
   R.turnStartGb = gb;
-  R.speed = Math.min(2.0, 1 + 0.06 * turnIdx);   // 턴당 6% 가속, 최대 2배
+  R.speed = Balance.speed(turnIdx);   // 턴당 6% 가속, 최대 2배
   R.iv = R.baseIv / R.speed;
   const n = nSeq(turnIdx);
   const pat = R.cfg.pat(n);
@@ -177,7 +177,7 @@ function playerTap(){
   if(!R.curTurn) return;
   if(!R.curTurn.isHuman && R.flub) return catchFlub();
   if(!R.curTurn.isHuman){
-    click('fail');
+
     bubbleSay(R.seats[0], "앗...!", 1500);
     return failRhythm(R.seats[0], "",
       `남의 차례에 손이 나갔다! <b class="drink">병x샷 병x샷 병x샷은 두잔~</b>`);
@@ -190,21 +190,21 @@ function playerTap(){
     if(d < bestDist){ bestDist = d; best = ev; }
   }
   if(!best || bestDist > R.iv * 0.5){
-    click('fail');
+
     return failRhythm(R.seats[0], "박자에 없는 외침!");
   }
   best.got++;
   const word = best.words[Math.min(best.got, best.words.length) - 1];
   bubbleSay(R.seats[0], best.words.slice(0, best.got).join(""), R.iv*0.9);
-  click('word');
+  const rank=bestDist<R.iv*.15?'perfect':bestDist<R.iv*.3?'great':'good';tableEffect(rank);strikeFeedback(rank,now-best.t);
   $("lyric").textContent = word;
   hop(R.seats[0], false);
   praise(R.seats[0], bestDist < R.iv*0.15 ? "PERFECT!" : bestDist < R.iv*0.3 ? "GREAT" : "GOOD");
   if(best.got >= best.need){ best.done = true; markDot(best.beat, "hit"); }
 }
-$("tap-btn").addEventListener("pointerdown", e => { e.preventDefault(); playerTap(); });
-document.addEventListener("keydown", e => {
-  if(e.target.closest("button:not(#tap-btn), input, select")) return;
+$("tap-btn").addEventListener("pointerdown", e => { if(e.isPrimary && e.button===0){ e.preventDefault(); playerTap(); } });
+$("tap-btn").addEventListener("click",e=>{if(e.detail===0)playerTap()});document.addEventListener("keydown", e => {
+  if(e.repeat && e.target===$("tap-btn")){e.preventDefault();return} if(e.repeat||e.defaultPrevented||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.closest("button:not(#tap-btn), input, select")) return;
   if((e.code === "Space" || e.code === "Enter") && R && !$("rhythm-screen").classList.contains("hidden")){
     e.preventDefault(); playerTap();
   }

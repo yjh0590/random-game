@@ -37,9 +37,8 @@
     </div>
   </section>`);
 
-  const faces = ["funny","scary","sad"];
-  $("teachers").innerHTML = faces.map((face,i) =>
-    `<div class="doodle face-${face} pose-${["thumbL","clap","thumbR"][i]}">${doodleSVG(face,1-i)}</div>`).join("");
+
+
   for(const id of ["start-screen","menu-screen"]){
     const host = document.createElement("div");
     host.className = "doodle greeter";
@@ -133,8 +132,18 @@
       if($("repeat").checked) repeatTimer = setTimeout(start,500);
     }
   }
-  function start(){
+  async function start(){
     reset();
+    if($("voice").checked && typeof GUIDE_PCM==="undefined" && !(mode===0 && recordings.has(game.value))){
+      audio();
+      const pending = {stop(){}, current:()=>-1};
+      run = pending;
+      $("cue").textContent = "음성 준비 중";
+      $("play").textContent = "취소";
+      const ready = await ensureGuide();
+      if(run!==pending) return;
+      if(!ready) $("hint").textContent = "음성을 불러오지 못해 박자만 재생해요.";
+    }
     const cfg = RGAMES[game.value];
     const recording = mode===0 && $("voice").checked && recordings.get(game.value)?.buffer;
     const slot = recording ? recording.duration/16 : 60/cfg.bpm;
@@ -150,6 +159,7 @@
     amount.value = "1";
     segment.value = "0";
     $("repeat").checked = false;
+    ensureGuide();
     showScreen("lesson-screen");
     reset();
   }
@@ -202,7 +212,6 @@
     stop();
     showScreen("home-screen");
   });
-  $("begin").onclick = () => open("ddalgi",0);
   $("listen").onclick = () => { open("ddalgi",0); start(); };
   $("party").onclick = () => showScreen("start-screen");
   $("rule-learn").onclick = () => {

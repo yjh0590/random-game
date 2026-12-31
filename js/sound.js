@@ -144,7 +144,7 @@ let chantRec;               // undefined = 아직 안 읽음, null = 없음, 그
 function loadRecording(){
   if(chantRec === undefined) chantRec = (async () => {
     try{
-      const r = await fetch(CHANT_REC.file);
+      const r = await fetch(location.protocol==="file:"?await localRecording():CHANT_REC.file);
       if(!r.ok) return null;
       const buf = await spliceName(await audio().decodeAudioData(await r.arrayBuffer()));
       return CHANT_VOICES.map(([p]) => pitchShift(buf, p));
@@ -361,7 +361,7 @@ function playRecording(layers, voices, shownLines, onLine, onDone){
   atTime(end + 1.3, onDone);
 }
 /* 앱이 켜지면 미리 준비해 둔다 (입장 버튼 누를 때 기다리지 않게) */
-window.addEventListener("load", () => loadSung().then(s => s || loadRecording()));
+
 
 /* onLine(글자) 는 구호가 바뀔 때마다, onDone() 은 끝나면 불린다 */
 async function playChant(name, onLine, onDone){

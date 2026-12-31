@@ -29,7 +29,7 @@ function egamyeonRound(GX){
       for(let i = 0; i < L.length; i++){
         if(words[i] !== L[i]) return gxFail(`${i+1}번째는 "${esc(L[i])}"였다! ${words[i] ? `("${esc(words[i])}" 아님)` : "(빼먹음)"}`, L.length);
       }
-      const add = words[L.length];
+      if(words.length>L.length+1)return gxFail("새 물건은 하나만 붙여요!",L.length);const add = words[L.length];
       if(!add) return gxFail("새 물건을 안 붙였다!", L.length);
       if(L.includes(add)) return gxFail(`"${esc(add)}"는 이미 나왔다!`, L.length);
       L.push(add);
@@ -40,7 +40,7 @@ function egamyeonRound(GX){
     gxSetTimer(Math.max(6000, 4000 + L.length*1500), () => { cancelAsk(); gxFail("기억이 안 난다!", L.length); });
   } else {
     const pool = EGAMYEON_THEME.items.filter(w=>!GX.data.list.includes(w));
-    const add = rndOf(pool.length?pool:EGAMYEON_THEME.items);
+    let add = rndOf(pool); if(!add){let n=1;while(GX.data.list.includes("상품"+n))n++;add="상품"+n}
     GX.data.list.push(add);
     gxNpc(GX, cur, flub => {
       const said = [...GX.data.list];

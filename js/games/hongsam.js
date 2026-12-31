@@ -27,17 +27,17 @@ function hongsamRound(GX){
   gxSafeNext(() => {
     if(humanPicks){
       $("msg-gx").textContent = "너도 지목받았다! 누굴 가리킬래?";
-      gxAim(() => hongsamResolve(GX, picks), "누굴 가리킬래?");
+      gxAim(target => hongsamResolve(GX, picks, target), "누굴 가리킬래?");
       gxSetTimer(Math.max(1000,2600-60*GX.round), () => gxFail("못 골랐다!", GX.round-1));
     } else {
       hongsamResolve(GX, picks);
     }
   }, 700);
 }
-function hongsamResolve(GX, picks){
+function hongsamResolve(GX, picks, target){
   gxClearTimer(); $("gx-controls").innerHTML="";
   const choices = {};
-  picks.forEach(i => { choices[i] = gxPickTarget(i); });
+  picks.forEach(i => { choices[i] = i===0 ? target : gxPickTarget(i); });
   const targets = picks.map(i=>choices[i]);
   const converge = targets[0] === targets[1] ? targets[0] : null;
   $("gx-center").innerHTML = picks.map(i=>`${GX.seats[i].name}→${GX.seats[choices[i]].name}`).join(" / ");

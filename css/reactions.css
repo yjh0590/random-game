@@ -1,0 +1,114 @@
+#friends-screen{background:radial-gradient(ellipse at 50% 15%,#585081,transparent 75%),radial-gradient(circle,#fff8 1px,transparent 1.6px) 0 0/131px 143px,radial-gradient(circle,#ffcf6966 1px,transparent 2px) 0 0/97px 87px,#201e42;padding:14px 8px 22px;justify-content:safe center}
+#studio{width:min(884px,100%);background:#fff9eb;border:4px solid #2c1c37;box-shadow:0 7px #150f28,0 20px 60px #110c2940;border-radius:30px;overflow:hidden;flex:none;font:16px Milk,sans-serif}
+#studio header,#studio nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 4%}
+#studio header{display:grid;grid-template-columns:1fr auto 1fr}
+#studio header button,#entry header #meetAgain{font:16px Milk,sans-serif;min-height:44px;padding:4px 10px;box-shadow:none;border:none;background:none;justify-self:start}
+#studio header #motionSwitch{justify-self:end;background:#f6ebdb;border-radius:14px}
+#studio h1{font:31px Hopang,Milk,sans-serif}
+#friends-screen #cast{display:flex;align-items:end;justify-content:space-evenly;isolation:isolate;position:relative;background:#ffcf89 url(cabin.svg) center/100% 100%;border-block:3px solid #32213d;overflow:hidden;height:clamp(367px,55svh,476px);container-type:size}
+#cast:before{content:'';position:absolute;inset:63% -14% -80%;background:repeating-linear-gradient(#ffc482 0 36px,#eaa06b 37px 39px);box-shadow:inset 0 8px #ffe3aa,inset 0 12px #ce8056;z-index:-1;border:4px solid #36223e;border-radius:50%}
+#cast:after{content:'';position:absolute;bottom:-2%;height:24%;width:100%;background:url(supper.svg) center bottom/100% 100% no-repeat;pointer-events:none;z-index:-1}
+#cast .friend{width:32%;display:flex;align-items:center;flex-direction:column;position:absolute;bottom:23%}
+#cast .friend:first-child{left:2%}
+#cast .friend:last-child{right:2%}
+#cast .friend:nth-child(2){bottom:26%}
+#cast .mascot{width:min(29cqw,calc(64cqh - 86px));overflow:visible}
+#cast h2{font:21px Hopang,Milk,sans-serif;min-width:78px;background:#fffdf2;border:2.5px solid #39273c;border-radius:17px;padding:4px 12px;box-shadow:0 3px #36223c;margin-top:3px;position:relative}
+#cast p{position:relative;bottom:0;font:21px Hopang,Milk,sans-serif;border:3px solid #36223c;background:var(--paper);border-radius:20px;padding:8px 17px;box-shadow:0 3px #36223c;white-space:nowrap;margin-bottom:21px}
+#cast p:after{content:'';position:absolute;left:45%;bottom:-9px;transform:rotate(45deg);background:inherit;width:13px;height:13px;border:solid #36223c;border-width:0 3px 3px 0}
+#cast .face-funny p{background:#ffe695}#cast .face-sad p{background:#def3ff}
+#studio nav{padding:23px 5% 17px}
+#studio nav button{font:22px Hopang,Milk,sans-serif;flex:1;border:2px solid #d9c6b6;background:#fffdfa;box-shadow:0 3px #d9c6b6;min-height:54px;padding:6px 0}
+#studio nav button[aria-pressed=true]{background:#ffdb68;border-color:#38233c;box-shadow:0 3px #38233c}
+#studio footer{padding:0 5% 24px}
+#playParty{background:#f44c5e;color:white;width:100%;min-height:62px;font:26px Hopang,Milk,sans-serif;box-shadow:0 4px #342039,inset 0 4px #ffffff50}
+#playParty span{margin-left:9px}
+#entry header{justify-content:space-between}
+#entry header h1{padding:0;margin:0}
+#entry header #meetAgain{padding:0;font-size:14px;text-decoration:underline}
+#studio button:focus-visible{outline:3px solid #4b70ec;outline-offset:2px}
+.rig .emotion,.rig .accent{display:none}
+[data-act] .rig .gaze :is(.resting,.delighted,.startled,.voice){display:none}
+[data-act=look] .rig .look,[data-act=joke] .rig .joke,[data-act=oops] .rig .oops,[data-act=yay] .rig .yay{display:inline}
+.rig .accent{transform-box:fill-box;transform-origin:center;animation:sparkLife 1.12s ease-in-out infinite}
+[data-face=funny]{--wait:-.7s;--beat:2.2s;--lean:-6deg}
+[data-face=scary]{--wait:-2.4s;--beat:3.4s;--lean:3deg}
+[data-face=sad]{--wait:-1.5s;--beat:2.7s;--lean:6deg}
+.rig .eyes,.rig .look .sidelong{transform-origin:70px 69px;animation:blink calc(var(--beat) + 1s) ease var(--wait) infinite}
+#table-r .rig .resting .eyes{animation-delay:var(--wait)}
+#cast .rig{transform-origin:50% 95%;animation:breathe var(--beat) ease-in-out var(--wait) infinite}
+#cast [data-act=look] .gaze{animation:peek 3.6s ease-in-out var(--wait) infinite}
+#cast [data-act=look] .nod{animation:tilt 3.6s ease-in-out var(--wait) infinite}
+#cast [data-act=yay] .rig{animation:rejoice calc(var(--beat) * .6) ease-in-out var(--wait) infinite}
+#cast [data-act=oops] .rig{animation:jumpBack 2.1s ease-out infinite}
+[data-act=oops] .rig .nod{animation:shy .42s ease-in-out 3}
+[data-act=joke] .rig .nod{animation:laugh calc(var(--beat) * .65) ease-in-out var(--wait) infinite}
+[data-act=yay] .rig .nod{animation:cheer .52s ease-in-out var(--wait) infinite}
+#cast [data-act=oops] .limb .sleeve path,#cast .face-sad[data-act=joke] .limb .sleeve path{d:path("M0 0Q-14 2 -2 -22")}
+#cast [data-act=oops] .limb .wrist,#cast .face-sad[data-act=joke] .limb .wrist{transform:translate(-2px,-22px) rotate(32deg)}
+#cast .face-sad[data-act=joke] .limb .sleeve path{d:path("M0 0Q5 -12 17 -24")}
+#cast .face-sad[data-act=joke] .limb .wrist{transform:translate(17px,-24px)}
+#cast [data-act=yay].face-scary .wrist{animation:applause .52s ease-in-out infinite}
+#cast [data-act=yay].face-scary .sleeve path{animation:elbow .52s ease-in-out infinite}
+#cast [data-act=joke].face-funny .limb.right,#cast [data-act=yay].face-funny .limb.left,#cast [data-act=yay].face-sad .limb.right{animation:wave .62s ease-in-out infinite}
+#cast [data-act=joke].face-funny .nod>path:first-child{transform-origin:45px 39px;animation:wiggle 1.6s ease-in-out infinite}
+
+#table-r:has(.seat.turn:not(.me)) .seat.face-funny:not(.turn):not([data-act]) .look{display:inline}
+#table-r:has(.seat.turn:not(.me)) .seat.face-funny:not(.turn):not([data-act]) .resting{display:none}
+
+#table-r .seat[data-act=oops] .rig .nod,#table-r .seat[data-act=joke] .rig .nod{transform-origin:70px 107px}
+#table-r .seat[data-act=oops] .rig .accent{animation-duration:.55s}
+@keyframes breathe{50%{translate:0 -2px;scale:1 1.018}}
+@keyframes wiggle{35%,70%{rotate:0deg}45%{rotate:-13deg}55%{rotate:7deg}}
+@keyframes sparkLife{0%,100%{scale:.83}45%{scale:1.08}}
+@keyframes peek{0%,22%,93%,100%{translate:0 0}29%,52%{translate:-7px 1px}58%,85%{translate:7px -1px}}
+@keyframes tilt{0%,24%,96%,100%{rotate:0deg}32%,51%{rotate:-5deg}61%,85%{rotate:6deg}}
+@keyframes rejoice{0%,17%,62%,100%{translate:0 0}24%,50%{scale:1.03 .97}36%{translate:0 -9px;scale:.98 1.02}}
+@keyframes jumpBack{0%,32%,100%{translate:0 0}9%{translate:0 -8px;rotate:var(--lean)}18%{translate:0 2px}}
+@keyframes shy{25%{rotate:-3deg}75%{rotate:3deg}}
+@keyframes laugh{0%,43%,100%{rotate:var(--lean)}13%,31%{translate:0 3px;rotate:0deg}21%,55%{translate:0 -2px}}
+@keyframes cheer{50%{rotate:var(--lean);translate:0 -3px}}
+@keyframes applause{0%,100%{transform:translate(18px,0) rotate(82deg)}50%{transform:translate(-1px,-11px) rotate(45deg)}}
+@keyframes elbow{0%,100%{d:path("M0 0 Q2 18 18 0")}50%{d:path("M0 0 Q-10 10 -1 -11")}}
+@keyframes wave{0%,100%{rotate:-7deg}50%{rotate:13deg}}
+.quietFriends :is(#cast,#table-r,#guests) *{animation:none!important;transition:none!important}
+@media(max-width:680px){
+ #studio{border-radius:22px;border-width:3px}
+ #studio header{padding:9px 3%;gap:2px}
+ #studio h1{font-size:clamp(18px,5.4vw,25px)}
+ #studio header button,#entry header #meetAgain{font-size:13px;padding:0 5px}
+ #studio header #motionSwitch{padding:0 7px}
+ #friends-screen #cast{height:clamp(285px,80vw,360px)}
+ #cast .mascot{width:min(32cqw,calc(61cqh - 67px))}
+ #cast p{font-size:clamp(13px,3.8vw,18px);border-width:2px;padding:7px 5px;margin-bottom:20px}
+ #cast p:after{width:9px;height:9px;bottom:-6px;border-width:0 2px 2px 0}
+ #cast h2{min-width:54px;font-size:16px;padding:2px 8px;border-width:2px}
+ #cast:after{height:20%;background-size:100% auto}
+ #cast .friend{bottom:22%}
+ #cast .friend:nth-child(2){bottom:26%}
+ #studio nav{gap:6px;padding:17px 3% 14px}
+ #studio nav button{font-size:clamp(14px,4.3vw,19px);min-height:48px;border-radius:14px}
+ #studio footer{padding:0 3% 19px}
+ #playParty{font-size:21px;min-height:56px}
+ #entry header{gap:4px}
+ #entry header h1{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){#cast *,#table-r .rig *{animation:none!important;transition:none!important}}
+#table-r .seat[data-act=oops] .limb .sleeve path,#table-r .face-sad[data-act=joke] .limb .sleeve path{d:path("M0 0 Q-9 2 -3 -20")}
+#table-r .seat[data-act=oops] .limb .wrist,#table-r .face-sad[data-act=joke] .limb .wrist{transform:translate(-3px,-20px)}
+#table-r .seat[data-act=oops] .mitten,#table-r .seat[data-act=joke].face-sad .mitten{opacity:1}
+#table-r .seat[data-act=oops] .thumb,#table-r .seat[data-act=joke].face-sad .thumb{opacity:0}
+#table-r .seat[data-act] :is(.impact,.clap-lines){opacity:0}
+#table-r .seat[data-act=oops] .doodle{animation:none}
+#table-r .seat[data-act=oops] .gaze{transform:none}
+#table-r .seat[data-act=joke].face-sad .sleeve path{d:path("M0 0 Q5 -12 17 -24")}
+#table-r .seat[data-act=joke].face-sad .wrist{transform:translate(17px,-24px)}
+#table-r .seat[data-act=joke].face-funny .right .sleeve path,#table-r .seat[data-act=joke].face-scary .left .sleeve path{d:path("M0 0 Q-21 5 -27 -24")}
+#table-r .seat[data-act=joke].face-funny .right .wrist,#table-r .seat[data-act=joke].face-scary .left .wrist{transform:translate(-27px,-24px)}
+#table-r .seat[data-act=joke].face-funny .right .thumb,#table-r .seat[data-act=joke].face-scary .left .thumb{opacity:1;transform:scale(1)}
+#table-r .seat[data-act=joke].face-funny .right .mitten,#table-r .seat[data-act=joke].face-scary .left .mitten{opacity:0}
+
+#table-r .seat.me:has(.praise) .bubble{visibility:hidden}
+#table-r .seat.me .praise{font:22px Hopang,Milk,sans-serif;top:-9px}
+@media(max-width:680px){#table-r .seat.me .praise{font-size:17px;top:0}}
+.quietFriends #table-r .seat.me .praise{opacity:1}

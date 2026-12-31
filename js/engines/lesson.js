@@ -18,7 +18,7 @@ const Lesson = (() => {
 
   function cue(ctx, word){
     const key = word.replace(/[!~]/g,"");
-    if(!GUIDE_PCM[key]) return;
+    if(typeof GUIDE_PCM==="undefined"||!GUIDE_PCM[key]) return;
     if(!clips.has(key)){
       const raw = atob(GUIDE_PCM[key]);
       const pcm = new Int16Array(Uint8Array.from(raw,c => c.charCodeAt(0)).buffer);

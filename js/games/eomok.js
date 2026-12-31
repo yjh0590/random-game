@@ -66,7 +66,7 @@ function nextEomok(){
   click('word'); hop(EM.seats[caller]);
   $("em-chips").innerHTML = "";
   if(target === 0){
-    EM.limit = Math.max(1200, 3000 - 70 * EM.round);
+    EM.limit = Balance.delay(Math.max(1200, 3000 - 70 * EM.round));
     EM.deadline = performance.now() + EM.limit;
     EM.cur = { cat };
     $("msg-em").textContent = `(쿵 짝!) ${B.full}에 맞는 단어를 골라!`;

@@ -9,16 +9,27 @@
   });
   const visibleScreen = () => [...document.querySelectorAll(".screen")].find(s => !s.classList.contains("hidden"));
 
-  function checkLessons(){
+  async function checkLessons(){
     const check = (ok,msg) => { if(!ok) errs.push("연습: " + msg); };
     check(visibleScreen().id==="home-screen","첫 화면");
+    check($("teachers").children.length===3 && !$("home-screen").getAnimations({subtree:true}).length,"정적 메인");
     $("library").click();
+    const catalog=$("explain-screen").shadowRoot.getElementById("results");
+    check(catalog.querySelectorAll("[data-key]").length===GAMES.length && catalog.scrollWidth<=catalog.clientWidth,"게임 선택 목록");
     check(document.querySelectorAll("#explain-list .game-icon:not(:empty)").length===GAMES.length,"게임별 아이콘 누락");
     check($("explain-list").scrollWidth <= $("explain-list").clientWidth,"목록 가로 넘침");
     $("explain-screen").querySelector("[data-menu]").click();
     check(visibleScreen().id==="home-screen","목록에서 홈 복귀");
+    const frame=$("demo").querySelector("iframe");
+    const loaded=new Promise(resolve=>frame.addEventListener("load",resolve,{once:true}));
     $("begin").click();
-    check(visibleScreen().id==="lesson-screen","바로 배우기");
+    await loaded;
+    check($("demo").open && frame.contentDocument.getElementById("pad"),"바로 배우기");
+    $("leave").click();
+    $("listen").click();
+    check(visibleScreen().id==="lesson-screen","도입부 따라 부르기");
+    check(await ensureGuide(),"음성 파일 로딩");
+    $("play").click();
     check($("teacher").querySelectorAll(".limb").length===2,"시범 캐릭터 양팔");
     for(const name of POSES){
       pose($("teacher"),name);
@@ -97,8 +108,8 @@
     startRhythm("ddalgi");
   }
 
-  window.addEventListener("load", () => {
-    try{ checkLessons(); }catch(e){ errs.push("연습: "+e.stack); }
+  window.addEventListener("load", async () => {
+    try{ await checkLessons(); }catch(e){ errs.push("연습: "+e.stack); }
     try{ $("name-input").value = "테<b>스트"; enter(); }catch(e){ errs.push("enter: " + e.message); }
     const keys = GAMES.map(g => g.key);
     let i = 0;
