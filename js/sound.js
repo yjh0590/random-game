@@ -360,8 +360,20 @@ function playRecording(layers, voices, shownLines, onLine, onDone){
   sCheer(end + 0.05);
   atTime(end + 1.3, onDone);
 }
-/* 앱이 켜지면 미리 준비해 둔다 (입장 버튼 누를 때 기다리지 않게) */
-
+/* false = 사람 목소리 없이 화면 글자와 박자 소리만 */
+const CHANT_VOICE = false;
+/* 인트로 뒤 메뉴에서 아무것도 안 누르면 누를 때까지 "게임 스타트!" 글자와 박수로 재촉 */
+const NAG_AFTER_SEC = 5;
+function nagGameStart(){
+  const box = $("slot-box");
+  let timer = setTimeout(function nag(){
+    box.textContent = "게임 스타트! 👏";
+    const t = audio().currentTime + 0.05;
+    sClap(t, 0.5); sClap(t + 60 / CHANT_BPM, 0.5);
+    timer = setTimeout(nag, 4 * 60000 / CHANT_BPM);
+  }, NAG_AFTER_SEC * 1000);
+  document.addEventListener("click", () => { clearTimeout(timer); box.innerHTML = "&nbsp;"; }, { once: true, capture: true });
+}
 
 /* onLine(글자) 는 구호가 바뀔 때마다, onDone() 은 끝나면 불린다 */
 async function playChant(name, onLine, onDone){
@@ -385,8 +397,8 @@ async function playChant(name, onLine, onDone){
     ["게임 스타트", "게임 스타트!", 10, 2],
   ];
   /* ① TTS가 녹음 가락대로 부른 것 → ② 녹음 그대로 → ③ TTS로 그냥 외치기 */
-  const sung = await loadSung();
-  const rec = sung || await loadRecording();
+  const sung = CHANT_VOICE && await loadSung();
+  const rec = CHANT_VOICE && (sung || await loadRecording());
   if(rec){   // 둘 다 이름이 nameSay로 고정이라 화면 첫 줄도 그에 맞춘다
     rolling = false;
     const shown = LINES.map(l => l[1]);
@@ -395,7 +407,7 @@ async function playChant(name, onLine, onDone){
     return playRecording(rec, voices, shown, onLine, onDone);
   }
   const texts = [...new Set(LINES.map(l => l[0]))];
-  const decoded = await loadChantVoices(texts);
+  const decoded = CHANT_VOICE && await loadChantVoices(texts);
   rolling = false;
   const voiceOf = text => decoded && decoded[texts.indexOf(text)];
 
@@ -413,7 +425,7 @@ async function playChant(name, onLine, onDone){
   LINES.forEach(([text, shown, b, len], i) => {
     const layers = voiceOf(text);
     if(layers) crowdSay(layers, at(b), len * beat, i === LINES.length - 1 ? 0.65 : 0.5);
-    later(at(b), () => { onLine(shown); if(!layers) speakFallback(text); });
+    later(at(b), () => { onLine(shown); if(!layers && CHANT_VOICE) speakFallback(text); });
   });
   later(at(15), onDone);
 }

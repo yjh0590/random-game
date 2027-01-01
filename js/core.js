@@ -310,7 +310,8 @@ function enter(){
     el.textContent = text;
     el.classList.remove("chant-pop"); void el.offsetWidth; el.classList.add("chant-pop");
   }, () => {
-    if(!$("chant-screen").classList.contains("hidden")) showScreen("menu-screen");
+    if($("chant-screen").classList.contains("hidden")) return;
+    showScreen("menu-screen"); nagGameStart();
   });
 }
 /* "← 메뉴" 버튼: 게임 화면은 나중에 addScreen으로 붙으므로 document에서 위임 처리 */
